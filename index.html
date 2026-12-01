@@ -1,14 +1,80 @@
 <!DOCTYPE html>
 <html lang="et">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PZHGF6CJY5"></script>
+  <!-- Аналитика: Google Analytics грузится ТОЛЬКО после согласия посетителя (баннер cookies ниже) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-PZHGF6CJY5');
+    (function () {
+      var GA_ID = 'G-PZHGF6CJY5', K = 'ws_consent';
+      window.wsAnalyticsLoaded = false;
+      window.wsLoadAnalytics = function () {
+        if (window.wsAnalyticsLoaded) return;
+        window.wsAnalyticsLoaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', GA_ID);
+      };
+      try { if (localStorage.getItem(K) === 'granted') window.wsLoadAnalytics(); } catch (e) {}
+    })();
+  </script>
+  <style>
+    #ws-consent{position:fixed;left:16px;bottom:16px;z-index:9995;max-width:420px;padding:16px 18px;border-radius:14px;background:#fff;border:1px solid #e2e8f0;box-shadow:0 12px 40px rgba(0,0,0,.18);color:#334155;font:14px/1.5 system-ui,sans-serif}
+    #ws-consent p{margin:0 0 12px}
+    #ws-consent .ws-row{display:flex;gap:10px}
+    #ws-consent button{flex:1;min-height:44px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font:600 14px system-ui,sans-serif;cursor:pointer}
+    #ws-consent button:hover{border-color:#f59e0b}
+    #ws-consent button:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}
+    @media (max-width:640px){#ws-consent{left:0;right:0;bottom:0;max-width:none;border-radius:14px 14px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
+  </style>
+  <script>
+    (function () {
+      var K = 'ws_consent';
+      var TXT = {
+        et: { t: 'Kasutame Google Analyticsi küpsiseid, et mõista, kuidas veebilehte kasutatakse. Analüütika lülitub sisse ainult sinu nõusolekul.', y: 'Nõustun', n: 'Keeldun', a: 'Küpsiste seaded' },
+        ru: { t: 'Мы используем cookies Google Analytics, чтобы понимать, как используется сайт. Аналитика включается только с вашего согласия.', y: 'Согласен', n: 'Отказаться', a: 'Настройки cookies' },
+        en: { t: 'We use Google Analytics cookies to understand how the site is used. Analytics is enabled only with your consent.', y: 'Accept', n: 'Decline', a: 'Cookie settings' }
+      };
+      function lang() { var l = (document.documentElement.lang || 'et').slice(0, 2); return TXT[l] ? l : 'et'; }
+      function get() { try { return localStorage.getItem(K); } catch (e) { return null; } }
+      function set(v) { try { localStorage.setItem(K, v); } catch (e) {} }
+      function hide() { var b = document.getElementById('ws-consent'); if (b) b.remove(); }
+      function choose(v) {
+        var before = window.wsAnalyticsLoaded;
+        set(v);
+        hide();
+        if (v === 'granted') { window.wsLoadAnalytics(); return; }
+        // Отзыв согласия: уже загруженный gtag.js не выгружается из страницы, поэтому перезагружаем страницу
+        if (before) location.reload();
+      }
+      function show() {
+        var T = TXT[lang()];
+        var b = document.getElementById('ws-consent');
+        if (!b) {
+          b = document.createElement('div');
+          b.id = 'ws-consent'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Cookies');
+          b.innerHTML = '<p class="ws-t"></p><div class="ws-row"><button type="button" data-v="denied"></button><button type="button" data-v="granted"></button></div>';
+          b.addEventListener('click', function (e) { var v = e.target && e.target.getAttribute && e.target.getAttribute('data-v'); if (v) choose(v); });
+          document.body.appendChild(b);
+        }
+        b.querySelector('.ws-t').textContent = T.t;
+        b.querySelector('[data-v="denied"]').textContent = T.n;
+        b.querySelector('[data-v="granted"]').textContent = T.y;
+      }
+      // Ссылка в футере и смена языка (вызывается из setLanguage)
+      window.wsCookieSettings = function () { show(); };
+      window.wsCookieLangChanged = function () {
+        var a = document.getElementById('ws-cookie-link'); if (a) a.textContent = TXT[lang()].a;
+        if (document.getElementById('ws-consent')) show();
+      };
+      document.addEventListener('DOMContentLoaded', function () {
+        window.wsCookieLangChanged();
+        if (!get()) show();
+      });
+    })();
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1605,6 +1671,7 @@ footer#contacts {
                 </svg>
               </a>
             </div>
+            <a href="#" id="ws-cookie-link" onclick="wsCookieSettings();return false;" class="text-xs text-slate-500 underline mt-3 inline-block">Küpsiste seaded</a>
           </div>
         </div>
 
@@ -2401,6 +2468,7 @@ footer#contacts {
 
       checkDateAvailability();
       calculateTotal();
+      if (window.wsCookieLangChanged) window.wsCookieLangChanged();
     }
   async function sendBookingOrder() {
     const tr = (key, fallback) => (i18n[currentLang] && i18n[currentLang][key]) || fallback;
