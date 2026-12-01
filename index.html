@@ -41,7 +41,27 @@
     #ws-privacy .ws-pp-x{position:absolute;top:8px;right:10px;width:36px;height:36px;border:0;background:transparent;color:#9ca3af;font-size:24px;cursor:pointer}
     #ws-privacy .ws-pp-close{margin-top:16px;width:100%;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#e5e7eb;font:600 14px system-ui,sans-serif;cursor:pointer}
     #ws-privacy button:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}
-  </style>
+      /* Калькулятор дров: кликовый степпер (мешки 40 л) */
+    .wood-picker { display: flex; flex-direction: column; gap: 10px; }
+    .wood-picker-main { display: flex; align-items: stretch; gap: 12px; }
+    .wood-step { width: 60px; min-height: 56px; border-radius: 12px; border: 1px solid rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.10); color: #f59e0b; font-size: 1.8rem; font-weight: 700; line-height: 1;
+      cursor: pointer; user-select: none; touch-action: manipulation; transition: background 0.15s ease, transform 0.08s ease; }
+    .wood-step:hover:not(:disabled) { background: rgba(245, 158, 11, 0.22); }
+    .wood-step:active:not(:disabled) { transform: scale(0.94); }
+    .wood-step:disabled { opacity: 0.35; cursor: not-allowed; }
+    .wood-count { flex: 1; display: flex; align-items: baseline; justify-content: center; gap: 8px; min-height: 56px;
+      border-radius: 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15); }
+    .wood-count #woodCount { font-size: 2rem; font-weight: 800; color: #fff; }
+    .wood-count-unit { color: #9ca3af; font-size: 0.95rem; }
+    .wood-quick { display: flex; gap: 8px; }
+    .wood-chip { flex: 1; padding: 9px 0; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.15);
+      background: transparent; color: #d1d5db; font-weight: 600; cursor: pointer; touch-action: manipulation; }
+    .wood-chip:hover { border-color: rgba(245, 158, 11, 0.6); }
+    .wood-chip.is-active { border-color: #f59e0b; background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+    .wood-step:focus-visible, .wood-chip:focus-visible { outline: 2px solid #f59e0b; outline-offset: 2px; }
+    .wood-price-note { color: #9ca3af; font-size: 0.85rem; text-align: center; }
+</style>
   <script>
     (function () {
       var K = 'ws_consent';
@@ -1565,7 +1585,21 @@ footer#contacts {
             <!-- Дрова -->
             <div style="margin-bottom: 0;">
               <label style="display: block; color: #fff; font-weight: 600; margin-bottom: 8px; font-size: 0.95rem;" data-i18n="calc_label_wood">Küttepuud (40L kott leppa)</label>
-              <input type="number" id="calcWood" min="0" max="10" value="0" onchange="calculateTotal();" oninput="calculateTotal();" style="width: 100%; padding: 13px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 10px; color: #fff; font-size: 1rem; outline: none; box-sizing: border-box;">
+              <input type="hidden" id="calcWood" value="0">
+              <div class="wood-picker">
+                <div class="wood-picker-main">
+                  <button type="button" class="wood-step" id="woodMinus" aria-label="Vähenda ühe kotiga">&minus;</button>
+                  <div class="wood-count"><span id="woodCount">0</span><span class="wood-count-unit" data-i18n="bag_unit">kott</span></div>
+                  <button type="button" class="wood-step" id="woodPlus" aria-label="Suurenda ühe kotiga">+</button>
+                </div>
+                <div class="wood-quick">
+                  <button type="button" class="wood-chip" data-wood="0">0</button>
+                  <button type="button" class="wood-chip" data-wood="2">2</button>
+                  <button type="button" class="wood-chip" data-wood="4">4</button>
+                  <button type="button" class="wood-chip" data-wood="6">6</button>
+                </div>
+                <div class="wood-price-note" id="woodPriceNote"></div>
+              </div>
             </div>
           </div>
 
@@ -2184,7 +2218,7 @@ footer#contacts {
         p_inc_5: 'Parim hind terveks nädalavahetuseks',
         btn_choose: 'Vali pakett',
         addon_wood_label: 'Kuivad kasepuud (40L võrk):',
-        bag_unit: 'võrk',
+        bag_unit: 'kott',
         addon_tallinn_label: 'Transport Tallinnas:',
         addon_km_label: 'Väljaspool Tallinna:',
         calc_title: 'Hinnakalkulaator ja broneerimine',
@@ -2493,6 +2527,7 @@ footer#contacts {
 
         // Перерисовываем UI с новыми данными
         renderConfigToUI();
+        setWoodBags(parseInt(document.getElementById('calcWood').value, 10) || 0);
         // Обновляем календарь Flatpickr полученными из таблицы занятыми датами
     refreshBusyDates();
         checkDateAvailability();
@@ -2584,6 +2619,26 @@ footer#contacts {
   }
 }
 
+    const WOOD_MAX = 20;
+    function setWoodBags(n) {
+      const input = document.getElementById('calcWood');
+      if (!input) return;
+      const v = Math.max(0, Math.min(WOOD_MAX, Math.round(Number(n) || 0)));
+      input.value = String(v);
+      const count = document.getElementById('woodCount');
+      if (count) count.textContent = String(v);
+      const minus = document.getElementById('woodMinus');
+      const plus = document.getElementById('woodPlus');
+      if (minus) minus.disabled = v <= 0;
+      if (plus) plus.disabled = v >= WOOD_MAX;
+      document.querySelectorAll('.wood-chip').forEach(function (b) {
+        b.classList.toggle('is-active', Number(b.getAttribute('data-wood')) === v);
+      });
+      const price = (typeof appConfig !== 'undefined' && appConfig && Number(appConfig.price_wood)) || 0;
+      const note = document.getElementById('woodPriceNote');
+      if (note) note.textContent = v > 0 ? (price + ' € / kott · kokku ' + (v * price) + ' €') : (price + ' € / kott');
+      if (typeof calculateTotal === 'function') calculateTotal();
+    }
     function calculateTotal() {
   const tariffElem = document.getElementById('calcTariff');
   const tariff = tariffElem ? tariffElem.value : 'weekday';
@@ -2889,6 +2944,12 @@ footer#contacts {
 let bookingPicker = null;
 
 document.addEventListener('DOMContentLoaded', () => {
+  const minusBtn = document.getElementById('woodMinus');
+  const plusBtn = document.getElementById('woodPlus');
+  if (minusBtn) minusBtn.addEventListener('click', () => setWoodBags((parseInt(document.getElementById('calcWood').value, 10) || 0) - 1));
+  if (plusBtn) plusBtn.addEventListener('click', () => setWoodBags((parseInt(document.getElementById('calcWood').value, 10) || 0) + 1));
+  document.querySelectorAll('.wood-chip').forEach(b => b.addEventListener('click', () => setWoodBags(Number(b.getAttribute('data-wood')))));
+  setWoodBags(0);
   const busyDates = getAllBusyDates();
 
   bookingPicker = flatpickr('#calcDate', {
