@@ -1680,6 +1680,30 @@ footer#contacts {
         </article>
       </div>
       </div>
+      <div data-rules-lang="en" hidden>
+      <div style="text-align: center; margin-bottom: 36px;">
+        <h2 style="font-size: 2.1rem; font-weight: 800; color: #fff; margin: 0 0 10px;">Rules of use and rental terms</h2>
+        <p style="color: #9ca3af; margin: 0;">Full rules and rental terms · GVKFORGE OÜ, reg. code 17623024 · info@wheelspa.ee</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px;">
+        <article style="background: rgba(18,24,32,0.75); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 26px 28px;">
+          <h3 style="color: #f59e0b; font-size: 1.15rem; margin: 0 0 14px;">English</h3>
+          <ol style="color: #d1d5db; line-height: 1.6; padding-left: 20px; margin: 0;">
+            <li style="margin-bottom: 8px;"><strong style="color:#fff;">Never fire the stove without water.</strong> The water level must be at least 5–10 cm above the upper stove connection.</li>
+            <li style="margin-bottom: 8px;"><strong style="color:#fff;">Water temperature up to +40 °C.</strong> Monitor the water level and temperature.</li>
+            <li style="margin-bottom: 8px;"><strong style="color:#fff;">Children under adult supervision only.</strong> No unsafe behaviour is allowed.</li>
+            <li style="margin-bottom: 8px;"><strong style="color:#fff;">Level setup.</strong> Place the tub on a flat surface, on supports and chocks.</li>
+            <li style="margin-bottom: 8px;"><strong style="color:#fff;">No foam, oils or glassware.</strong> Do not add foaming agents or oils to the water and do not bring glassware to the tub.</li>
+            <li style="margin-bottom: 8px;"><strong style="color:#fff;">Draining.</strong> Drain the water only after the stove is completely out and has cooled down.</li>
+            <li style="margin-bottom: 8px;"><strong style="color:#fff;">Towing.</strong> Towing the trailer with water inside or at speeds above 80 km/h is a violation of the rules.</li>
+            <li style="margin-bottom: 8px;"><strong style="color:#fff;">Return.</strong> Return the unit on the agreed time and clean (unless cleaning was ordered separately).</li>
+            <li style="margin-bottom: 8px;"><strong style="color:#fff;">Security deposit 150 EUR.</strong> The deposit is refunded to the same payment method within 3 business days after inspection. The condition is documented with photos at handover and return. In case of damage, rule violations or late return, the relevant costs are deducted; if damage exceeds 150 EUR, the renter covers the difference.</li>
+            <li style="margin-bottom: 8px;"><strong style="color:#fff;">Reporting.</strong> Report any leak, malfunction, damage or accident immediately: info@wheelspa.ee.</li>
+          </ol>
+        </article>
+      </div>
+      </div>
     </div>
   </section>
 
@@ -2602,9 +2626,9 @@ footer#contacts {
       if (window.wsCookieLangChanged) window.wsCookieLangChanged();
     }
 
-    // Раздел #rules: показываем только правила выбранного языка (en → et, у EN нет отдельного текста правил)
+    // Раздел #rules: показываем только блок правил выбранного языка (ET / RU / EN)
     function applyRulesLang(lang) {
-      const code = lang === 'ru' ? 'ru' : 'et';
+      const code = ['et', 'ru', 'en'].includes(lang) ? lang : 'et';
       document.querySelectorAll('[data-rules-lang]').forEach(el => {
         el.hidden = el.getAttribute('data-rules-lang') !== code;
       });
