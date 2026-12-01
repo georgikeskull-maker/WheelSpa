@@ -1893,6 +1893,11 @@ footer#contacts {
     // Cloudflare Turnstile (антиспам). Пустой ключ = капча выключена; ключ вставить после создания виджета в Cloudflare
     const TURNSTILE_SITE_KEY = '';
     let turnstileToken = '';
+    // Идентификатор заявки для защиты от дублей в Supabase: один на набор данных, сбрасывается после успеха
+    let bookingRequest = { id: null, fp: null };
+    const makeRequestId = () => (window.crypto && crypto.randomUUID)
+      ? crypto.randomUUID()
+      : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
     (function initTurnstile() {
       if (!TURNSTILE_SITE_KEY) return;
       const s = document.createElement('script');
@@ -2777,6 +2782,13 @@ footer#contacts {
       btn.textContent = tr("calc_submit_btn", "Saada broneeringusoov");
     };
 
+    // request_id: повтор с теми же данными (например, после сетевой ошибки) не создаст дубль; изменённые данные — новая заявка
+    const fingerprint = JSON.stringify(Object.assign({}, payload, { "cf-turnstile-response": undefined }));
+    if (!bookingRequest.id || bookingRequest.fp !== fingerprint) {
+      bookingRequest = { id: makeRequestId(), fp: fingerprint };
+    }
+    payload.request_id = bookingRequest.id;
+
     // Ответ Apps Script читаем: endpoint отдаёт Access-Control-Allow-Origin: *
     let status = null;
     let netError = false;
@@ -2798,6 +2810,7 @@ footer#contacts {
       if (phoneInput) phoneInput.value = "";
       if (nameInput) nameInput.value = "";
       if (btn) btn.textContent = tr("calc_sent_btn", "Saadetud ✓");
+      bookingRequest = { id: null, fp: null };
       resetCaptcha();
       return;
     }
