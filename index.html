@@ -1616,7 +1616,7 @@ footer#contacts {
               inputmode="tel"
               autocomplete="tel"
               maxlength="20"
-              pattern="[+0-9 ()-]{6,20}"
+              pattern="[+0-9 \(\)\-]{6,20}"
               placeholder="+372 5X XX XX XX"
               required
               style="width: 100%; padding: 14px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 8px; color: #fff; font-size: 1rem; outline: none; box-sizing: border-box;"
@@ -1893,6 +1893,31 @@ footer#contacts {
     // Cloudflare Turnstile (антиспам). Пустой ключ = капча выключена; ключ вставить после создания виджета в Cloudflare
     const TURNSTILE_SITE_KEY = '';
     let turnstileToken = '';
+    // Занятые даты: объединение праздничных/закрытых (appConfig, лист Sheets) и занятых с сервера (doGet)
+    let bookedFromServer = [];
+    function getAllBusyDates() {
+      const cfg = (typeof appConfig !== 'undefined' && appConfig && Array.isArray(appConfig.busy_dates)) ? appConfig.busy_dates : [];
+      return Array.from(new Set(cfg.concat(bookedFromServer)));
+    }
+    function refreshBusyDates() {
+      if (typeof bookingPicker !== 'undefined' && bookingPicker) {
+        bookingPicker.set('disable', getAllBusyDates());
+        bookingPicker.redraw();
+      }
+      if (typeof checkDateAvailability === 'function') checkDateAvailability();
+    }
+    async function loadBookedDatesFromServer() {
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL + '?action=booked_dates', { cache: 'no-store' });
+        const data = await res.json();
+        if (data && data.status === 'ok' && Array.isArray(data.bookedDates)) {
+          bookedFromServer = data.bookedDates.filter(function (d) { return /^\d{4}-\d{2}-\d{2}$/.test(d); });
+          refreshBusyDates();
+        }
+      } catch (err) {
+        console.warn('Занятые даты с сервера недоступны, используется локальный список:', err);
+      }
+    }
     // Идентификатор заявки для защиты от дублей в Supabase: один на набор данных, сбрасывается после успеха
     let bookingRequest = { id: null, fp: null };
     const makeRequestId = () => (window.crypto && crypto.randomUUID)
@@ -2469,10 +2494,7 @@ footer#contacts {
         // Перерисовываем UI с новыми данными
         renderConfigToUI();
         // Обновляем календарь Flatpickr полученными из таблицы занятыми датами
-    if (typeof bookingPicker !== 'undefined' && bookingPicker && appConfig && Array.isArray(appConfig.busy_dates)) {
-      bookingPicker.set('disable', appConfig.busy_dates);
-      bookingPicker.redraw();
-    }
+    refreshBusyDates();
         checkDateAvailability();
         calculateTotal();
 
@@ -2545,7 +2567,7 @@ footer#contacts {
   }
 
   statusBox.style.display = 'flex';
-  const busyDates = (appConfig && appConfig.busy_dates) || [];
+  const busyDates = getAllBusyDates();
   
   if (busyDates.includes(dateVal)) {
     statusBox.style.background = 'rgba(239, 68, 68, 0.15)';
@@ -2626,7 +2648,7 @@ footer#contacts {
       const calc = calculateTotal();
       const dateVal = document.getElementById('calcDate').value || 'не указана / pole valitud';
 
-      if (dateVal && appConfig.busy_dates.includes(dateVal)) {
+      if (dateVal && getAllBusyDates().includes(dateVal)) {
         alert(i18n[currentLang].date_busy_msg);
         return;
       }
@@ -2811,6 +2833,8 @@ footer#contacts {
       if (nameInput) nameInput.value = "";
       if (btn) btn.textContent = tr("calc_sent_btn", "Saadetud ✓");
       bookingRequest = { id: null, fp: null };
+      if (dateVal && !bookedFromServer.includes(dateVal)) bookedFromServer.push(dateVal);
+      refreshBusyDates();
       resetCaptcha();
       return;
     }
@@ -2821,8 +2845,13 @@ footer#contacts {
       busy_server: tr("calc_err_busy", "Server on hetkel hõivatud. Proovige mõne minuti pärast."),
       invalid_date: tr("calc_err_date", "Valitud kuupäev ei ole broneeringuks saadaval. Valige teine kuupäev."),
       invalid_phone: tr("calc_phone_err", "Palun sisestage korrektne telefoninumber!"),
-      captcha_failed: tr("calc_err_captcha", "Kinnitus ei õnnestunud. Palun proovige uuesti.")
+      captcha_failed: tr("calc_err_captcha", "Kinnitus ei õnnestunud. Palun proovige uuesti."),
+      date_busy: tr("date_busy_msg", "See kuupäev on juba broneeritud. Palun vali teine päev.")
     };
+    if (status === "date_busy") {
+      if (dateVal && !bookedFromServer.includes(dateVal)) bookedFromServer.push(dateVal);
+      refreshBusyDates();
+    }
     const text = messages[status] || tr("calc_send_fail", "Viga saatmisel. Palun helistage meile!");
     console.warn("Booking not accepted:", netError ? "network" : status);
     showStatus(text, false);
@@ -2860,9 +2889,7 @@ footer#contacts {
 let bookingPicker = null;
 
 document.addEventListener('DOMContentLoaded', () => {
-  const busyDates = (typeof appConfig !== 'undefined' && appConfig.busy_dates && appConfig.busy_dates.length)
-    ? appConfig.busy_dates
-    : ['2026-10-26', '2026-10-27', '2026-12-24', '2026-12-25', '2026-12-31', '2027-01-01'];
+  const busyDates = getAllBusyDates();
 
   bookingPicker = flatpickr('#calcDate', {
     locale: 'et',
@@ -2871,7 +2898,7 @@ document.addEventListener('DOMContentLoaded', () => {
     disable: busyDates,
     onDayCreate: function(dObj, dStr, fp, dayElem) {
       const dateStr = fp.formatDate(dayElem.dateObj, 'Y-m-d');
-      const activeBusy = (typeof appConfig !== 'undefined' && appConfig.busy_dates) || busyDates;
+      const activeBusy = getAllBusyDates();
       if (activeBusy.includes(dateStr)) {
         dayElem.classList.add('is-booked');
         dayElem.title = 'See kuupäev on broneeritud';
@@ -2883,6 +2910,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (typeof calculateTotal === 'function') calculateTotal();
     }
   });
+  loadBookedDatesFromServer();
 });
 </script>
 </body>
