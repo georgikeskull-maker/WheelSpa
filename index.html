@@ -22,21 +22,33 @@
     })();
   </script>
   <style>
-    #ws-consent{position:fixed;left:16px;bottom:16px;z-index:9995;max-width:420px;padding:16px 18px;border-radius:14px;background:#fff;border:1px solid #e2e8f0;box-shadow:0 12px 40px rgba(0,0,0,.18);color:#334155;font:14px/1.5 system-ui,sans-serif}
+    #ws-consent{position:fixed;left:16px;bottom:16px;z-index:9995;max-width:420px;padding:16px 18px;border-radius:14px;background:#111418;border:1px solid rgba(255,255,255,.12);box-shadow:0 12px 40px rgba(0,0,0,.55);color:#cbd5e1;font:14px/1.5 system-ui,sans-serif}
     #ws-consent p{margin:0 0 12px}
     #ws-consent .ws-row{display:flex;gap:10px}
-    #ws-consent button{flex:1;min-height:44px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font:600 14px system-ui,sans-serif;cursor:pointer}
-    #ws-consent button:hover{border-color:#f59e0b}
+    #ws-consent button{flex:1;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#e5e7eb;font:600 14px system-ui,sans-serif;cursor:pointer}
+    #ws-consent button[data-v="granted"]{background:#f59e0b;border-color:#f59e0b;color:#000;font-weight:700}
+    #ws-consent button[data-v="granted"]:hover{background:#fbbf24;border-color:#fbbf24}
+    #ws-consent button[data-v="denied"]:hover{border-color:#f59e0b;color:#fff}
     #ws-consent button:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}
     @media (max-width:640px){#ws-consent{left:0;right:0;bottom:0;max-width:none;border-radius:14px 14px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
+    #ws-privacy{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.6)}
+    #ws-privacy .ws-pp-box{position:relative;width:100%;max-width:640px;max-height:86vh;overflow:auto;background:#111418;color:#cbd5e1;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:22px 22px 18px;font:14px/1.6 system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+    #ws-privacy h3{margin:0 30px 4px 0;color:#fff;font-size:18px;line-height:1.3}
+    #ws-privacy h4{margin:14px 0 4px;color:#fff;font-size:14px}
+    #ws-privacy p{margin:0 0 6px}
+    #ws-privacy ul{margin:0 0 6px;padding-left:18px}
+    #ws-privacy a{color:#f59e0b;text-decoration:underline}
+    #ws-privacy .ws-pp-x{position:absolute;top:8px;right:10px;width:36px;height:36px;border:0;background:transparent;color:#9ca3af;font-size:24px;cursor:pointer}
+    #ws-privacy .ws-pp-close{margin-top:16px;width:100%;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#e5e7eb;font:600 14px system-ui,sans-serif;cursor:pointer}
+    #ws-privacy button:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}
   </style>
   <script>
     (function () {
       var K = 'ws_consent';
       var TXT = {
-        et: { t: 'Kasutame Google Analyticsi küpsiseid, et mõista, kuidas veebilehte kasutatakse. Analüütika lülitub sisse ainult sinu nõusolekul.', y: 'Nõustun', n: 'Keeldun', a: 'Küpsiste seaded' },
-        ru: { t: 'Мы используем cookies Google Analytics, чтобы понимать, как используется сайт. Аналитика включается только с вашего согласия.', y: 'Согласен', n: 'Отказаться', a: 'Настройки cookies' },
-        en: { t: 'We use Google Analytics cookies to understand how the site is used. Analytics is enabled only with your consent.', y: 'Accept', n: 'Decline', a: 'Cookie settings' }
+        et: { t: 'Kasutame Google Analyticsi küpsiseid, et mõista, kuidas veebilehte kasutatakse. Analüütika lülitub sisse ainult sinu nõusolekul.', y: 'Nõustun', n: 'Keeldun', a: 'Küpsiste seaded', pl: 'Privaatsuspoliitika', ck: 'Nõustun, et GVKFORGE OÜ töötleb minu kontakt- ja broneeringuandmeid broneeringu vastuvõtmiseks ja täitmiseks.', ckErr: 'Palun kinnitage nõusolek isikuandmete töötlemisega.' },
+        ru: { t: 'Мы используем cookies Google Analytics, чтобы понимать, как используется сайт. Аналитика включается только с вашего согласия.', y: 'Согласен', n: 'Отказаться', a: 'Настройки cookies', pl: 'Политика конфиденциальности', ck: 'Согласен, что GVKFORGE OÜ обрабатывает мои контактные данные и данные бронирования для приёма и выполнения заказа.', ckErr: 'Пожалуйста, подтвердите согласие на обработку персональных данных.' },
+        en: { t: 'We use Google Analytics cookies to understand how the site is used. Analytics is enabled only with your consent.', y: 'Accept', n: 'Decline', a: 'Cookie settings', pl: 'Privacy policy', ck: 'I agree that GVKFORGE OÜ processes my contact and booking details to accept and fulfil the booking.', ckErr: 'Please confirm your consent to the processing of personal data.' }
       };
       function lang() { var l = (document.documentElement.lang || 'et').slice(0, 2); return TXT[l] ? l : 'et'; }
       function get() { try { return localStorage.getItem(K); } catch (e) { return null; } }
@@ -64,11 +76,71 @@
         b.querySelector('[data-v="denied"]').textContent = T.n;
         b.querySelector('[data-v="granted"]').textContent = T.y;
       }
-      // Ссылка в футере и смена языка (вызывается из setLanguage)
+      // Политика конфиденциальности и cookies: модальное окно из футера и из формы брони
+      var PP = {
+        et: { close: 'Sulge', html:
+          '<h3>Privaatsuspoliitika ja küpsised</h3><p>Viimati uuendatud: 01.12.2026</p>' +
+          '<h4>1. Andmete töötleja</h4><p>GVKFORGE OÜ, registrikood 17623024. Kontakt: <a href="mailto:info@wheelspa.ee">info@wheelspa.ee</a>.</p>' +
+          '<h4>2. Milliseid andmeid kogume</h4><ul><li>Broneeringu puhul: nimi (soovi korral), telefoninumber, soovitud kuupäev, pakett, asukoht ja puidu kogus.</li><li>Veebilehe analüütika (ainult teie nõusolekul): anonüümsed kasutusandmed Google Analyticsi kaudu.</li></ul>' +
+          '<h4>3. Eesmärk ja õiguslik alus</h4><ul><li>Broneeringu vastuvõtmine ja täitmine, sh kalendri kinnitamine: lepingu täitmine (GDPR art 6 lg 1 p b).</li><li>Nõusolek privaatsuspoliitikaga enne broneeringu saatmist (GDPR art 6 lg 1 p a).</li><li>Analüütika: ainult nõusoleku alusel (GDPR art 6 lg 1 p a).</li></ul>' +
+          '<h4>4. Töötlejad ja saajad</h4><ul><li>Google (Apps Script, Google Workspace: tabelid ja kalender) broneeringute salvestamiseks ja kalendri haldamiseks.</li><li>Telegram broneeringu operatiivseks töötlemiseks.</li><li>Google Analytics ainult eraldi nõusolekul analüütika-küpsiste kohta.</li></ul><p>Andmeid ei müüda kolmandatele isikutele.</p>' +
+          '<h4>5. Säilitamine</h4><p>Broneeringuandmeid säilitame kuni tellimuse täitmiseni ja seejärel kuni 3 aastat nõuete esitamise tähtaja jooksul. Raamatupidamisdokumente säilitame 7 aastat Eesti seaduse järgi. Kui säilitamiseks õiguslikku alust ei ole, kustutame andmed pärast nõusoleku tagasivõtmist.</p>' +
+          '<h4>6. Küpsised ja salvestus brauseris</h4><p>Brauseris hoiame ainult teie valikut analüütika kohta (võti ws_consent). Google Analyticsi küpsiseid kasutatakse ainult nõusoleku korral. Valikut saab igal ajal muuta jaluses lingi „Küpsiste seaded“ kaudu.</p>' +
+          '<h4>7. Teie õigused</h4><p>Teil on õigus tutvuda oma andmetega, neid parandada ja kustutada, töötlemist piirata, esitada vastuväide ning nõusolek tagasi võtta. Pöörduge: <a href="mailto:info@wheelspa.ee">info@wheelspa.ee</a>. Kaebuse võite esitada Andmekaitse Inspektsioonile (aki.ee).</p>' },
+        ru: { close: 'Закрыть', html:
+          '<h3>Политика конфиденциальности и cookies</h3><p>Дата обновления: 01.12.2026</p>' +
+          '<h4>1. Оператор данных</h4><p>GVKFORGE OÜ, регистрационный код 17623024. Контакт: <a href="mailto:info@wheelspa.ee">info@wheelspa.ee</a>.</p>' +
+          '<h4>2. Какие данные мы собираем</h4><ul><li>При бронировании: имя (по желанию), телефон, желаемая дата, пакет, локация и количество дров.</li><li>Аналитика сайта (только с вашего согласия): анонимные данные об использовании сайта через Google Analytics.</li></ul>' +
+          '<h4>3. Цели и правовые основания</h4><ul><li>Приём и выполнение бронирования, подтверждение в календаре: исполнение договора (GDPR, ст. 6 ч. 1 п. b).</li><li>Согласие с политикой перед отправкой заявки (GDPR, ст. 6 ч. 1 п. a).</li><li>Аналитика: только на основании согласия (GDPR, ст. 6 ч. 1 п. a).</li></ul>' +
+          '<h4>4. Обработчики и получатели</h4><ul><li>Google (Apps Script, Google Workspace: таблицы и календарь) для хранения и учёта заявок.</li><li>Telegram для оперативной обработки заказа.</li><li>Google Analytics только при отдельном согласии на аналитические cookies.</li></ul><p>Данные не продаются третьим лицам.</p>' +
+          '<h4>5. Сроки хранения</h4><p>Заявки хранятся до выполнения заказа и до 3 лет после него (срок для предъявления претензий). Бухгалтерские документы хранятся 7 лет по законодательству Эстонии. Если законного основания для хранения нет, данные удаляются после отзыва согласия.</p>' +
+          '<h4>6. Cookies и хранение в браузере</h4><p>В браузере сохраняется только ваш выбор по аналитике (ключ ws_consent). Аналитические cookies Google Analytics ставятся только с согласия. Выбор можно изменить в любой момент по ссылке «Настройки cookies» в подвале сайта.</p>' +
+          '<h4>7. Ваши права</h4><p>Вы можете получить доступ к своим данным, исправить или удалить их, ограничить обработку, возразить против неё и отозвать согласие. Напишите на <a href="mailto:info@wheelspa.ee">info@wheelspa.ee</a>. Жалобу можно подать в Инспекцию по защите данных Эстонии (aki.ee).</p>' },
+        en: { close: 'Close', html:
+          '<h3>Privacy policy and cookies</h3><p>Last updated: 01.12.2026</p>' +
+          '<h4>1. Data controller</h4><p>GVKFORGE OÜ, registry code 17623024. Contact: <a href="mailto:info@wheelspa.ee">info@wheelspa.ee</a>.</p>' +
+          '<h4>2. Data we collect</h4><ul><li>For a booking: name (optional), phone number, requested date, package, location and firewood quantity.</li><li>Website analytics (only with your consent): anonymous usage data via Google Analytics.</li></ul>' +
+          '<h4>3. Purposes and legal basis</h4><ul><li>Accepting and fulfilling the booking, including calendar confirmation: performance of a contract (GDPR Art. 6(1)(b)).</li><li>Agreement to this policy before sending the request (GDPR Art. 6(1)(a)).</li><li>Analytics: only on the basis of consent (GDPR Art. 6(1)(a)).</li></ul>' +
+          '<h4>4. Processors and recipients</h4><ul><li>Google (Apps Script, Google Workspace: spreadsheets and calendar) for storing and managing requests.</li><li>Telegram for operational handling of the order.</li><li>Google Analytics only with a separate consent to analytics cookies.</li></ul><p>Data is not sold to third parties.</p>' +
+          '<h4>5. Retention</h4><p>Booking data is kept until the order is fulfilled and then for up to 3 years (the limitation period for claims). Accounting documents are kept for 7 years under Estonian law. Where there is no legal basis for keeping the data, it is deleted after consent is withdrawn.</p>' +
+          '<h4>6. Cookies and browser storage</h4><p>The browser stores only your analytics choice (key ws_consent). Google Analytics cookies are set only with consent. You can change your choice at any time via the “Cookie settings” link in the footer.</p>' +
+          '<h4>7. Your rights</h4><p>You may access your data, have it corrected or deleted, restrict or object to processing, and withdraw consent. Write to <a href="mailto:info@wheelspa.ee">info@wheelspa.ee</a>. You may also complain to the Estonian Data Protection Inspectorate (aki.ee).</p>' }
+      };
+      function ppClose() {
+        var m = document.getElementById('ws-privacy'); if (m) m.remove();
+        document.removeEventListener('keydown', ppKey);
+      }
+      function ppKey(e) { if (e.key === 'Escape') ppClose(); }
+      function renderPrivacy() {
+        var m = document.getElementById('ws-privacy'); if (!m) return;
+        var P = PP[lang()];
+        m.querySelector('.ws-pp-box').innerHTML = '<button type="button" class="ws-pp-x" aria-label="' + P.close + '">×</button>' + P.html + '<button type="button" class="ws-pp-close">' + P.close + '</button>';
+      }
+      window.wsPrivacyOpen = function (e) {
+        if (e) { if (e.preventDefault) e.preventDefault(); if (e.stopPropagation) e.stopPropagation(); }
+        ppClose();
+        var m = document.createElement('div');
+        m.id = 'ws-privacy'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
+        m.innerHTML = '<div class="ws-pp-box"></div>';
+        m.addEventListener('click', function (ev) {
+          var t = ev.target;
+          if (t === m || (t.closest && (t.closest('.ws-pp-x') || t.closest('.ws-pp-close')))) ppClose();
+        });
+        document.body.appendChild(m);
+        renderPrivacy();
+        document.addEventListener('keydown', ppKey);
+      };
+      // Ссылка в футере, текст формы брони и смена языка (вызывается из setLanguage)
       window.wsCookieSettings = function () { show(); };
+      window.wsCookieT = function () { return TXT[lang()]; };
       window.wsCookieLangChanged = function () {
-        var a = document.getElementById('ws-cookie-link'); if (a) a.textContent = TXT[lang()].a;
+        var T = TXT[lang()];
+        var a = document.getElementById('ws-cookie-link'); if (a) a.textContent = T.a;
+        var p = document.getElementById('ws-privacy-link'); if (p) p.textContent = T.pl;
+        var c = document.getElementById('ws-bk-consent-txt'); if (c) c.textContent = T.ck;
+        var pl = document.getElementById('ws-bk-privacy-link'); if (pl) pl.textContent = T.pl;
         if (document.getElementById('ws-consent')) show();
+        if (document.getElementById('ws-privacy')) renderPrivacy();
       };
       document.addEventListener('DOMContentLoaded', function () {
         window.wsCookieLangChanged();
@@ -1528,6 +1600,11 @@ footer#contacts {
               required
               style="width: 100%; padding: 14px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 8px; color: #fff; font-size: 1rem; outline: none; box-sizing: border-box;"
             />
+            <!-- Согласие на обработку персональных данных: обязательно перед отправкой заявки -->
+            <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.85rem; color: #cbd5e1; line-height: 1.4; cursor: pointer;">
+              <input type="checkbox" id="privacyConsent" style="margin-top: 3px; width: 18px; height: 18px; flex-shrink: 0; accent-color: #f59e0b;" />
+              <span><span id="ws-bk-consent-txt">Nõustun, et GVKFORGE OÜ töötleb minu kontakt- ja broneeringuandmeid broneeringu vastuvõtmiseks ja täitmiseks.</span> <a href="#" id="ws-bk-privacy-link" onclick="wsPrivacyOpen(event);return false;" style="color: #f59e0b; text-decoration: underline;">Privaatsuspoliitika</a></span>
+            </label>
             <!-- honeypot: скрыто через CSS, для людей недоступно; боты заполняют и отсекаются сервером -->
             <div class="hp-field" aria-hidden="true">
               <label for="websiteField">Website</label>
@@ -1671,7 +1748,7 @@ footer#contacts {
                 </svg>
               </a>
             </div>
-            <a href="#" id="ws-cookie-link" onclick="wsCookieSettings();return false;" class="text-xs text-slate-500 underline mt-3 inline-block">Küpsiste seaded</a>
+            <div class="mt-3"><a href="#" id="ws-privacy-link" onclick="wsPrivacyOpen(event);return false;" class="text-xs text-slate-500 underline inline-block">Privaatsuspoliitika</a></div>
           </div>
         </div>
 
@@ -1699,7 +1776,7 @@ footer#contacts {
 
       <!-- Копирайт под чертой -->
       <div style="border-top: 1px solid rgba(255, 255, 255, 0.06); padding-top: 20px; text-align: center; font-size: 0.8rem; color: #6b7280; width: 100%;">
-        © 2026 WheelSpa · GVKFORGE OÜ (17623024) · All rights reserved.
+        © 2026 WheelSpa · GVKFORGE OÜ (17623024) · All rights reserved. <span style="color: #4b5563;">·</span> <a href="#" id="ws-cookie-link" onclick="wsCookieSettings();return false;" style="color: #9ca3af; text-decoration: underline;">Küpsiste seaded</a>
       </div>
     </div>
   </footer>
@@ -2493,6 +2570,13 @@ footer#contacts {
     if (!/^[+0-9 ()\-]{6,20}$/.test(phone) || digits.length < 7 || digits.length > 15) {
       showStatus(tr("calc_phone_err", "Palun sisestage korrektne telefoninumber!"), false);
       if (phoneInput) phoneInput.focus();
+      return;
+    }
+    // Согласие на обработку персональных данных обязательно (чекбокс в форме брони)
+    const consentBox = document.getElementById("privacyConsent");
+    if (consentBox && !consentBox.checked) {
+      showStatus(window.wsCookieT ? window.wsCookieT().ckErr : "Palun kinnitage nõusolek.", false);
+      consentBox.focus();
       return;
     }
     const name = (nameInput ? nameInput.value : "").replace(/[<>]/g, "").trim().replace(/\s+/g, " ").slice(0, 60);
