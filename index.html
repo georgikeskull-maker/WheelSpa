@@ -1616,7 +1616,7 @@ footer#contacts {
               inputmode="tel"
               autocomplete="tel"
               maxlength="20"
-              pattern="[+0-9 ()\-]{6,20}"
+              pattern="[+0-9 ()-]{6,20}"
               placeholder="+372 5X XX XX XX"
               required
               style="width: 100%; padding: 14px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 8px; color: #fff; font-size: 1rem; outline: none; box-sizing: border-box;"
@@ -1626,6 +1626,7 @@ footer#contacts {
               <input type="checkbox" id="privacyConsent" style="margin-top: 3px; width: 18px; height: 18px; flex-shrink: 0; accent-color: #f59e0b;" />
               <span><span id="ws-bk-consent-txt">Nõustun, et GVKFORGE OÜ töötleb minu kontakt- ja broneeringuandmeid broneeringu vastuvõtmiseks ja täitmiseks.</span> <a href="#" id="ws-bk-privacy-link" onclick="wsPrivacyOpen(event);return false;" style="color: #f59e0b; text-decoration: underline;">Privaatsuspoliitika</a></span>
             </label>
+            <div id="wsTurnstile" style="margin: 10px 0;"></div>
             <!-- honeypot: скрыто через CSS, для людей недоступно; боты заполняют и отсекаются сервером -->
             <div class="hp-field" aria-hidden="true">
               <label for="websiteField">Website</label>
@@ -1889,6 +1890,24 @@ footer#contacts {
     const GOOGLE_SHEET_ID = 'PASTE_YOUR_GOOGLE_SHEET_ID_HERE';
     const GOOGLE_SHEET_NAME = 'Sheet1'; // Или 'Лист1', если интерфейс на русском (по умолчанию берется первый лист, если не указывать)
     const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzrZaqrCpzhHDMvSWaAlc9zit_DKyIhYGy588JNnp9I5fyDHeGREtlc9tt2l6_PxJD91w/exec';
+    // Cloudflare Turnstile (антиспам). Пустой ключ = капча выключена; ключ вставить после создания виджета в Cloudflare
+    const TURNSTILE_SITE_KEY = '';
+    let turnstileToken = '';
+    (function initTurnstile() {
+      if (!TURNSTILE_SITE_KEY) return;
+      const s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      s.async = true;
+      s.onload = function () {
+        window.turnstile.render('#wsTurnstile', {
+          sitekey: TURNSTILE_SITE_KEY,
+          callback: function (tok) { turnstileToken = tok; },
+          'expired-callback': function () { turnstileToken = ''; },
+          'error-callback': function () { turnstileToken = ''; }
+        });
+      };
+      document.head.appendChild(s);
+    })();
     
     // Жесткий резервный конфиг (работает мгновенно и если нет сети / не вставлен ID)
     const FALLBACK_CONFIG = {
@@ -2072,6 +2091,11 @@ footer#contacts {
     calc_sent_ok: 'Спасибо! Ваша заявка отправлена. Мы скоро свяжемся с вами!',
     calc_sent_btn: 'Отправлено ✓',
     calc_send_fail: 'Ошибка отправки. Пожалуйста, позвоните нам!',
+    calc_err_rate: 'Слишком много заявок за короткое время. Попробуйте позже или позвоните нам.',
+    calc_err_busy: 'Сервер сейчас занят. Попробуйте через минуту.',
+    calc_err_date: 'Выбранная дата недоступна для бронирования. Выберите другую дату.',
+    calc_err_date_empty: 'Пожалуйста, выберите дату.',
+    calc_err_captcha: 'Подтверждение не прошло. Пожалуйста, попробуйте ещё раз.',
     calc_opt_weekday: "Будний день (Пн–Чт) — 90€ / 24ч",
     calc_opt_weekend: "Выходной (Пт–Вс) — 130€ / 24ч",
     calc_opt_full: "Полный уикенд (Пт–Вс) — 220€ (3 дня)",
@@ -2217,6 +2241,11 @@ footer#contacts {
     calc_sent_ok: 'Aitäh! Teie soov on saadetud. Võtame peagi ühendust!',
     calc_sent_btn: 'Saadetud ✓',
     calc_send_fail: 'Viga saatmisel. Palun helistage meile!',
+    calc_err_rate: 'Liiga palju päringuid lühikese aja jooksul. Proovige hiljem või helistage meile.',
+    calc_err_busy: 'Server on hetkel hõivatud. Proovige mõne minuti pärast.',
+    calc_err_date: 'Valitud kuupäev ei ole broneeringuks saadaval. Valige teine kuupäev.',
+    calc_err_date_empty: 'Palun valige kuupäev.',
+    calc_err_captcha: 'Kinnitus ei õnnestunud. Palun proovige uuesti.',
     calc_opt_weekday: "Äripäev (E–N) — 90€ / 24h",
     calc_opt_weekend: "Nädalavahetus (R–P) — 130€ / 24h",
     calc_opt_full: "Täispakett Nädalavahetus — 220€ (R–P)",
@@ -2363,6 +2392,11 @@ footer#contacts {
     calc_sent_ok: 'Thank you! Your request has been sent. We will contact you shortly!',
     calc_sent_btn: 'Sent ✓',
     calc_send_fail: 'Sending failed. Please call us!',
+    calc_err_rate: 'Too many requests in a short time. Please try again later or call us.',
+    calc_err_busy: 'The server is busy right now. Please try again in a minute.',
+    calc_err_date: 'The selected date is not available for booking. Please choose another date.',
+    calc_err_date_empty: 'Please choose a date.',
+    calc_err_captcha: 'Verification failed. Please try again.',
     calc_opt_weekday: "Weekday (Mon–Thu) — 90€ / 24h",
     calc_opt_weekend: "Weekend (Fri–Sun) — 130€ / 24h",
     calc_opt_full: "Full Weekend (Fri–Sun) — 220€ (3 days)",
@@ -2691,6 +2725,11 @@ footer#contacts {
     // Считываем значения из калькулятора
     const dateEl = document.getElementById("calcDate");
     const dateVal = dateEl ? dateEl.value : "";
+    if (!dateVal) {
+      showStatus(tr("calc_err_date_empty", "Palun valige kuupäev."), false);
+      if (dateEl) dateEl.focus();
+      return;
+    }
 
     const tariffEl = document.getElementById("calcTariff") || document.getElementById("calcPackage");
     const packageVal = tariffEl && tariffEl.selectedOptions.length ? tariffEl.selectedOptions[0].text : "Rent";
@@ -2703,6 +2742,11 @@ footer#contacts {
 
     const totalEl = document.getElementById("sumTotal");
     const totalVal = totalEl ? totalEl.textContent : "0";
+
+    if (TURNSTILE_SITE_KEY && !turnstileToken) {
+      showStatus(tr("calc_err_captcha", "Kinnitus ei õnnestunud. Palun proovige uuesti."), false);
+      return;
+    }
 
     if (btn) {
       btn.disabled = true;
@@ -2718,30 +2762,59 @@ footer#contacts {
       location: locVal,
       wood: woodVal,
       total: totalVal,
-      website: trap ? trap.value : ""   // honeypot: у людей пусто, сервер молча отбрасывает заполненные
+      website: trap ? trap.value : "",   // honeypot: у людей пусто, сервер молча отбрасывает заполненные
+      "cf-turnstile-response": turnstileToken || ""
     };
 
+    const resetCaptcha = () => {
+      turnstileToken = "";
+      if (TURNSTILE_SITE_KEY && window.turnstile) { try { window.turnstile.reset("#wsTurnstile"); } catch (e) {} }
+    };
+    const restoreButton = () => {
+      if (!btn) return;
+      btn.disabled = false;
+      btn.style.opacity = "1";
+      btn.textContent = tr("calc_submit_btn", "Saada broneeringusoov");
+    };
+
+    // Ответ Apps Script читаем: endpoint отдаёт Access-Control-Allow-Origin: *
+    let status = null;
+    let netError = false;
     try {
-      await fetch(GOOGLE_SCRIPT_URL, {
+      const res = await fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
-        mode: "no-cors",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       });
+      const data = await res.json().catch(() => null);
+      status = res.ok && data ? data.status : "http_error";
+    } catch (err) {
+      netError = true;
+      console.error("Booking request failed:", err);
+    }
 
+    if (status === "success") {
       showStatus(tr("calc_sent_ok", "Aitäh! Teie soov on saadetud. Võtame peagi ühendust!"), true);
       if (phoneInput) phoneInput.value = "";
       if (nameInput) nameInput.value = "";
       if (btn) btn.textContent = tr("calc_sent_btn", "Saadetud ✓");
-    } catch (err) {
-      console.error("Booking error:", err);
-      showStatus(tr("calc_send_fail", "Viga saatmisel. Palun helistage meile!"), false);
-      if (btn) {
-        btn.disabled = false;
-        btn.style.opacity = "1";
-        btn.textContent = tr("calc_submit_btn", "Saada broneeringusoov");
-      }
+      resetCaptcha();
+      return;
     }
+
+    // Ошибка: данные формы не очищаем, чтобы клиент мог повторить отправку
+    const messages = {
+      rate_limited: tr("calc_err_rate", "Liiga palju päringuid lühikese aja jooksul. Proovige hiljem või helistage meile."),
+      busy_server: tr("calc_err_busy", "Server on hetkel hõivatud. Proovige mõne minuti pärast."),
+      invalid_date: tr("calc_err_date", "Valitud kuupäev ei ole broneeringuks saadaval. Valige teine kuupäev."),
+      invalid_phone: tr("calc_phone_err", "Palun sisestage korrektne telefoninumber!"),
+      captcha_failed: tr("calc_err_captcha", "Kinnitus ei õnnestunud. Palun proovige uuesti.")
+    };
+    const text = messages[status] || tr("calc_send_fail", "Viga saatmisel. Palun helistage meile!");
+    console.warn("Booking not accepted:", netError ? "network" : status);
+    showStatus(text, false);
+    resetCaptcha();
+    restoreButton();
   }
    document.addEventListener('DOMContentLoaded', () => {
   // Ставим сегодняшнюю дату как минимальную в календаре
