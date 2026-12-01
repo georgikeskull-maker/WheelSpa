@@ -170,8 +170,8 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WheelSpa / GVKFORGE OÜ — Мобильная спа-купель с аэромассажем в Таллинне и Харьюмаа</title>
-  <meta name="description" content="Аренда горячей спа-купели на прицепе с дровяной печью, подогревом аэромассажа и LED-подсветкой. Доставка по Таллинну и Харьюмаа.">
+  <title>WheelSpa — mobiilne kümblustünn Tallinnas ja Harjumaal</title>
+  <meta name="description" content="Mobiilse kümblustünni rent Tallinnas ja Harjumaal: kuumutatud puitkümblustünn, õhumassaaž ja kohaletoomine.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -323,6 +323,10 @@
 
     /* Телефон: без backdrop-filter у липкой шапки — иначе перерисовка на каждом кадре скролла */
     @media (max-width: 820px) {
+      .features-cards { grid-template-columns: 1fr !important; }
+    }
+    .features-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    @media (max-width: 820px) {
       header { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(15, 23, 42, 0.94); }
     }
 
@@ -446,7 +450,7 @@
   min-height: 100vh;
   padding: 120px 20px 60px;
   background-color: #0b0f14;
-  background-image: url('https://static.tildacdn.ink/tild3232-6131-4834-b335-653466323338/photo-1759709953690-.jpg');
+  background-image: url('hero-bg.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -1400,14 +1404,14 @@ footer#contacts {
       <!-- Верхний ряд -->
       <div class="tilda-gallery-grid">
         <div class="tilda-card tilda-card--wide" onclick="openLightbox(this)">
-          <img src="gallery/slot-1-1280.webp" srcset="gallery/slot-1-640.webp 640w, gallery/slot-1-1280.webp 1280w" sizes="(max-width: 820px) 100vw, 58vw" width="1280" height="956" alt="Õhtune LED valgustus" loading="lazy" decoding="async" data-full="gallery/slot-1-2000.webp">
+          <img src="gallery/slot-1-1280.webp" srcset="gallery/slot-1-640.webp 640w, gallery/slot-1-1280.webp 1280w" sizes="(max-width: 820px) 100vw, 58vw" width="1280" height="956" alt="Õhtune LED valgustus" data-alt-et="Õhtune LED valgustus" data-alt-ru="Вечерняя LED-подсветка" data-alt-en="Evening LED lighting" loading="lazy" decoding="async" data-full="gallery/slot-1-2000.webp">
           <div class="tilda-badge">
             <span>🫧</span>
             <span data-i18n="badge_bubbles">Mullisüsteem & LED valgus</span>
           </div>
         </div>
         <div class="tilda-card tilda-card--compact" onclick="openLightbox(this)">
-          <img src="gallery/slot-2-1280.webp" srcset="gallery/slot-2-640.webp 640w, gallery/slot-2-1280.webp 1024w" sizes="(max-width: 820px) 100vw, 42vw" width="1024" height="765" alt="Aur ja lumi talvel" loading="lazy" decoding="async" data-full="gallery/slot-2-2000.webp">
+          <img src="gallery/slot-2-1280.webp" srcset="gallery/slot-2-640.webp 640w, gallery/slot-2-1280.webp 1024w" sizes="(max-width: 820px) 100vw, 42vw" width="1024" height="765" alt="Aur ja lumi talvel" data-alt-et="Aur ja lumi talvel" data-alt-ru="Пар и снег зимой" data-alt-en="Steam and snow in winter" loading="lazy" decoding="async" data-full="gallery/slot-2-2000.webp">
           <div class="tilda-badge">
             <span>❄️</span>
             <span data-i18n="badge_winter">Aur ja lumi talvel</span>
@@ -1418,14 +1422,14 @@ footer#contacts {
       <!-- Нижний ряд -->
       <div class="tilda-gallery-grid-bottom">
         <div class="tilda-card tilda-card--compact" onclick="openLightbox(this)">
-          <img src="gallery/slot-3-1280.webp" srcset="gallery/slot-3-640.webp 640w, gallery/slot-3-1280.webp 1280w" sizes="(max-width: 820px) 100vw, 42vw" width="1280" height="1707" alt="Õdus õhtu kahekesi" loading="lazy" decoding="async" data-full="gallery/slot-3-2000.webp">
+          <img src="gallery/slot-3-1280.webp" srcset="gallery/slot-3-640.webp 640w, gallery/slot-3-1280.webp 1280w" sizes="(max-width: 820px) 100vw, 42vw" width="1280" height="1707" alt="Õdus õhtu kahekesi" data-alt-et="Õdus õhtu kahekesi" data-alt-ru="Уютный вечер вдвоём" data-alt-en="A cozy evening for two" loading="lazy" decoding="async" data-full="gallery/slot-3-2000.webp">
           <div class="tilda-badge">
             <span>🤍</span>
             <span data-i18n="badge_cozy">Õdus õhtu looduses</span>
           </div>
         </div>
         <div class="tilda-card tilda-card--wide" onclick="openLightbox(this)">
-          <img src="gallery/slot-4-1280.webp" srcset="gallery/slot-4-640.webp 640w, gallery/slot-4-1280.webp 1024w" sizes="(max-width: 820px) 100vw, 58vw" width="1024" height="768" alt="Puukütteahi looduses" loading="lazy" decoding="async" data-full="gallery/slot-4-2000.webp">
+          <img src="gallery/slot-4-1280.webp" srcset="gallery/slot-4-640.webp 640w, gallery/slot-4-1280.webp 1024w" sizes="(max-width: 820px) 100vw, 58vw" width="1024" height="768" alt="Puukütteahi looduses" data-alt-et="Puukütteahi looduses" data-alt-ru="Дровяная печь на природе" data-alt-en="Wood-fired stove outdoors" loading="lazy" decoding="async" data-full="gallery/slot-4-2000.webp">
           <div class="tilda-badge">
             <span>🔥</span>
             <span data-i18n="badge_stove">Puukütteahi looduses</span>
@@ -1442,6 +1446,32 @@ footer#contacts {
   </div>
 
 <!-- PRICING -->
+  <!-- FEATURES: особенности купели (тексты из словаря) -->
+  <section id="features" style="padding: 70px 20px 40px; background: #0c0f13;">
+    <div style="max-width: 1100px; margin: 0 auto;">
+      <h2 style="font-size: clamp(1.8rem, 3.2vw, 2.4rem); font-weight: 800; color: #fff; margin: 0 0 10px;" data-i18n="feat_title">Varustus ja eelised</h2>
+      <p style="color: #9ca3af; margin: 0 0 32px; max-width: 640px; line-height: 1.55;" data-i18n="feat_sub">Läbimõeldud inseneritöö mugavuseks ja turvalisuseks iga ilmaga</p>
+      <div class="features-cards">
+        <article class="feature-card" style="background: rgba(18, 24, 32, 0.75); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 22px 24px;">
+          <h3 style="color: #f59e0b; font-size: 1.05rem; margin: 0 0 8px;" data-i18n="f1_title">Ergonoomiline klaasplastist sisu</h3>
+          <p style="color: #d1d5db; margin: 0; line-height: 1.6;" data-i18n="f1_desc">Sile ja hügieeniline pind, mugavad istmed ning täielik PUR-soojustus soojuse hoidmiseks.</p>
+        </article>
+        <article class="feature-card" style="background: rgba(18, 24, 32, 0.75); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 22px 24px;">
+          <h3 style="color: #f59e0b; font-size: 1.05rem; margin: 0 0 8px;" data-i18n="f2_title">Võimas väline roostevabast terasest ahi</h3>
+          <p style="color: #d1d5db; margin: 0; line-height: 1.6;" data-i18n="f2_desc">Ei võta tünnis ruumi, on lastega kasutamisel turvaline ja kütab vee soojaks u 2 tunniga.</p>
+        </article>
+        <article class="feature-card" style="background: rgba(18, 24, 32, 0.75); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 22px 24px;">
+          <h3 style="color: #f59e0b; font-size: 1.05rem; margin: 0 0 8px;" data-i18n="f3_title">Sooja õhuga mullisüsteem</h3>
+          <p style="color: #d1d5db; margin: 0; line-height: 1.6;" data-i18n="f3_desc">Süsteem puhub eelsoojendatud õhku: tuhanded mullid lõõgastavad lihaseid ega jahuta vett talvel maha.</p>
+        </article>
+        <article class="feature-card" style="background: rgba(18, 24, 32, 0.75); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 22px 24px;">
+          <h3 style="color: #f59e0b; font-size: 1.05rem; margin: 0 0 8px;" data-i18n="f4_title">100% desinfitseeritud enne iga renti</h3>
+          <p style="color: #d1d5db; margin: 0; line-height: 1.6;" data-i18n="f4_desc">Pärast iga klienti läbib tünn ja düüside süsteem põhjaliku pesu ning desinfitseerimise.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
 <section id="pricing" class="pricing" style="padding: 70px 20px 80px;">
   <div class="container" style="max-width: 1140px; margin: 0 auto; text-align: center;">
     
@@ -1918,7 +1948,7 @@ footer#contacts {
 
       <!-- Копирайт под чертой -->
       <div style="border-top: 1px solid rgba(255, 255, 255, 0.06); padding-top: 20px; text-align: center; font-size: 0.8rem; color: #6b7280; width: 100%;">
-        © 2026 WheelSpa <span style="color: #6b7280;">·</span> GVKFORGE OÜ (17623024) <span style="color: #6b7280;">·</span> All rights reserved <span style="color: #6b7280;">·</span> <a href="#" id="ws-privacy-link" onclick="wsPrivacyOpen(event);return false;" style="color: #9ca3af; text-decoration: underline;">Privaatsuspoliitika</a> <span style="color: #6b7280;">·</span> <a href="#" id="ws-cookie-link" onclick="wsCookieSettings();return false;" style="color: #9ca3af; text-decoration: underline;">Küpsiste seaded</a>
+        © 2026 WheelSpa <span style="color: #6b7280;">·</span> GVKFORGE OÜ (17623024) <span style="color: #6b7280;">·</span> <span data-i18n="footer_rights">Kõik õigused kaitstud</span> <span style="color: #6b7280;">·</span> <a href="#" id="ws-privacy-link" onclick="wsPrivacyOpen(event);return false;" style="color: #9ca3af; text-decoration: underline;">Privaatsuspoliitika</a> <span style="color: #6b7280;">·</span> <a href="#" id="ws-cookie-link" onclick="wsCookieSettings();return false;" style="color: #9ca3af; text-decoration: underline;">Küpsiste seaded</a>
       </div>
     </div>
   </footer>
@@ -2037,15 +2067,15 @@ footer#contacts {
         hero_badge: '📍 Таллинн и весь Харьюмаа',
         hero_title: 'Горячая спа-купель с аэромассажем прямо к дому или на природу',
         hero_subtitle: 'Премиальный отдых без суеты: привезем, установим по уровню и расскажем все нюансы. Вам остается только затопить печь и наслаждаться теплом.',
-        hero_b1: 'Быстрый дровяной нагрев (1.5–2.5 ч)',
+        hero_b1: 'Быстрый нагрев на дровах (1,5–2,5 ч)',
         hero_b2: 'Мощный аэромассаж с подогревом воздуха',
         hero_b3: 'Атмосферная LED-подсветка воды',
         hero_b4: 'Зарегистрированный прицеп — легко ставить',
         hero_btn_calc: 'Рассчитать стоимость',
         hero_btn_chat: 'Написать в WhatsApp',
         visual_title: 'Технические параметры купели',
-        visual_sub: 'Овальная термо-чаша с утеплением закрытым ППУ — держит тепло даже в мороз.',
-        spec_people: 'Человек вместимость',
+        visual_sub: 'Овальная чаша из стеклопластика с утеплением пенополиуретаном — держит тепло даже в мороз.',
+        spec_people: 'Вместимость, человек',
         spec_temp: 'Идеальная температура',
         spec_vol: 'Объем чаши',
         spec_pow: 'Для массажа и LED',
@@ -2054,7 +2084,7 @@ footer#contacts {
         f1_title: 'Эргономичная чаша из стеклопластика',
         f1_desc: 'Гладкое гигиеничное покрытие, удобные сиденья и полноценное утепление купели пенополиуретаном для сохранения жара.',
         f2_title: 'Мощная внешняя печь из нержавейки',
-        f2_desc: 'Не крадет место внутри купели, безопасна при купании с детьми и прогревает воду за рекордные 2 часа.',
+        f2_desc: 'Не занимает место внутри купели, безопасна при купании с детьми и прогревает воду за рекордные 2 часа.',
         f3_title: 'Аэромассаж с теплым воздухом',
         f3_desc: 'Система подает подогретый воздух: тысячи пузырьков расслабляют мышцы и не остужают воду зимой.',
         f4_title: '100% дезинфекция перед выездом',
@@ -2093,7 +2123,7 @@ footer#contacts {
         loc_harju: 'За пределами Таллинна (Харьюмаа)',
         calc_lbl_km: 'Расстояние от границы Таллинна (км):',
         calc_lbl_wood: '4. Сухие дрова в мешках (рекомендуем 2–3 мешка):',
-        sum_title: 'Ваш расчет:',
+        sum_title: 'Ваш расчёт:',
         sum_rent: 'Аренда купели:',
         sum_delivery: 'Доставка:',
         sum_wood: 'Дрова:',
@@ -2169,6 +2199,9 @@ footer#contacts {
     calc_err_date: 'Выбранная дата недоступна для бронирования. Выберите другую дату.',
     calc_err_date_empty: 'Пожалуйста, выберите дату.',
     calc_err_captcha: 'Подтверждение не прошло. Пожалуйста, попробуйте ещё раз.',
+    meta_title: 'WheelSpa — мобильная спа-купель в Таллинне и Харьюмаа',
+    meta_desc: 'Аренда горячей спа-купели на прицепе с дровяной печью, подогревом аэромассажа и LED-подсветкой. Доставка по Таллинну и Харьюмаа.',
+    footer_rights: 'Все права защищены',
     calc_opt_weekday: "Будний день (Пн–Чт) — 90€ / 24ч",
     calc_opt_weekend: "Выходной (Пт–Вс) — 130€ / 24ч",
     calc_opt_full: "Полный уикенд (Пт–Вс) — 220€ (3 дня)",
@@ -2196,7 +2229,7 @@ footer#contacts {
         visual_title: 'Tehnilised andmed',
         visual_sub: 'Ovaalne PUR-vahuga soojustatud klaasplastist sisu — hoiab sooja ka pakasega.',
         spec_people: 'Inimest mahutavus',
-        spec_temp: 'Ideaalne veetemp.',
+        spec_temp: 'Ideaalne veetemperatuur',
         spec_vol: 'Vee maht',
         spec_pow: 'Massaaži ja LED jaoks',
         feat_title: 'Varustus ja eelised',
@@ -2319,6 +2352,9 @@ footer#contacts {
     calc_err_date: 'Valitud kuupäev ei ole broneeringuks saadaval. Valige teine kuupäev.',
     calc_err_date_empty: 'Palun valige kuupäev.',
     calc_err_captcha: 'Kinnitus ei õnnestunud. Palun proovige uuesti.',
+    meta_title: 'WheelSpa — mobiilne kümblustünn Tallinnas ja Harjumaal',
+    meta_desc: 'Mobiilse kümblustünni rent Tallinnas ja Harjumaal: kuumutatud puitkümblustünn, õhumassaaž ja kohaletoomine.',
+    footer_rights: 'Kõik õigused kaitstud',
     calc_opt_weekday: "Äripäev (E–N) — 90€ / 24h",
     calc_opt_weekend: "Nädalavahetus (R–P) — 130€ / 24h",
     calc_opt_full: "Täispakett Nädalavahetus — 220€ (R–P)",
@@ -2354,7 +2390,7 @@ footer#contacts {
         f1_title: 'Ergonomic Fiberglass Tub',
         f1_desc: 'Smooth hygienic finish, comfortable seating, and full polyurethane foam insulation to lock in heat.',
         f2_title: 'Powerful External Stainless Stove',
-        f2_desc: 'Maximizes space inside the tub, safe for families with kids, and heats water in ~2 hours.',
+        f2_desc: 'Takes no space inside the tub, safe for families with kids, and heats water in ~2 hours.',
         f3_title: 'Warm Air Bubble Massage',
         f3_desc: 'Pumps preheated air into the tub: thousands of bubbles relax muscles without cooling the water.',
         f4_title: '100% Sanitized Before Every Rental',
@@ -2470,6 +2506,9 @@ footer#contacts {
     calc_err_date: 'The selected date is not available for booking. Please choose another date.',
     calc_err_date_empty: 'Please choose a date.',
     calc_err_captcha: 'Verification failed. Please try again.',
+    meta_title: 'WheelSpa — mobile hot tub rental in Tallinn and Harju County',
+    meta_desc: 'Hot tub on a trailer with a wood-fired stove, air massage and LED lighting. Delivery across Tallinn and Harju County.',
+    footer_rights: 'All rights reserved',
     calc_opt_weekday: "Weekday (Mon–Thu) — 90€ / 24h",
     calc_opt_weekend: "Weekend (Fri–Sun) — 130€ / 24h",
     calc_opt_full: "Full Weekend (Fri–Sun) — 220€ (3 days)",
@@ -2766,6 +2805,13 @@ footer#contacts {
         if (v) el.placeholder = v;
       });
 
+      if (i18n[lang].meta_title) document.title = i18n[lang].meta_title;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc && i18n[lang].meta_desc) metaDesc.setAttribute('content', i18n[lang].meta_desc);
+      document.querySelectorAll('img[data-alt-et]').forEach(img => {
+        const v = img.getAttribute('data-alt-' + lang);
+        if (v) img.alt = v;
+      });
       applyRulesLang(lang);
       checkDateAvailability();
       calculateTotal();
