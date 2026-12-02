@@ -1610,7 +1610,7 @@ footer#contacts {
               <label style="display: block; color: #fff; font-weight: 600; margin-bottom: 8px; font-size: 0.95rem;" data-i18n="calc_lbl_extra">Lisapäevad</label>
               <div style="display: flex; align-items: stretch; gap: 12px;">
                 <button type="button" id="extraMinus" class="wood-step" aria-label="-">&minus;</button>
-                <div class="wood-count"><span id="extraCount">0</span></div>
+                <div class="wood-count"><span id="extraCount">0</span><span class="wood-count-unit" data-i18n="calc_unit_day">päev</span></div>
                 <button type="button" id="extraPlus" class="wood-step" aria-label="+">+</button>
               </div>
               <input type="hidden" id="calcExtraDays" value="0">
@@ -1656,7 +1656,7 @@ footer#contacts {
           </div>
 
           <!-- Правая колонка: чек и телефон -->
-          <div style="display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding-top: 28px; box-sizing: border-box;">
+          <div style="display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding-top: 0; box-sizing: border-box;">
             
          <!-- Чек с ценами -->
           <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 20px;">
@@ -2127,6 +2127,7 @@ footer#contacts {
         btn_choose: 'Выбрать тариф',
         addon_wood_label: 'Сухие березовые дрова (40л):',
         bag_unit: 'мешок',
+        calc_unit_day: 'день',
         addon_tallinn_label: 'Доставка по Таллинну:',
         addon_km_label: 'За пределами Таллинна:',
         calc_title: 'Калькулятор стоимости и бронирование',
@@ -2283,6 +2284,7 @@ footer#contacts {
         btn_choose: 'Vali pakett',
         addon_wood_label: 'Kuivad kasepuud (40L võrk):',
         bag_unit: 'kott',
+        calc_unit_day: 'päev',
         addon_tallinn_label: 'Transport Tallinnas:',
         addon_km_label: 'Väljaspool Tallinna:',
         calc_title: 'Hinnakalkulaator ja broneerimine',
@@ -2439,6 +2441,7 @@ footer#contacts {
         btn_choose: 'Select Rate',
         addon_wood_label: 'Dry birch firewood (40L bag):',
         bag_unit: 'bag',
+        calc_unit_day: 'day',
         addon_tallinn_label: 'Delivery within Tallinn:',
         addon_km_label: 'Outside Tallinn:',
         calc_title: 'Price Calculator & Booking',
