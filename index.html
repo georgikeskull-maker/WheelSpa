@@ -52,7 +52,8 @@
     .wood-step:disabled { opacity: 0.35; cursor: not-allowed; }
     .wood-count { flex: 1; display: flex; align-items: baseline; justify-content: center; gap: 8px; min-height: 56px;
       border-radius: 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15); }
-    .wood-count #woodCount { font-size: 2rem; font-weight: 800; color: #fff; }
+    .wood-count > span:first-child { font-size: 2rem; font-weight: 800; color: #fff; line-height: 1; font-variant-numeric: tabular-nums; }
+    #calculator strong, #pricing [id^="ui_price"] { font-variant-numeric: tabular-nums; }
     .wood-count-unit { color: #9ca3af; font-size: 0.95rem; }
     .wood-quick { display: flex; gap: 8px; }
     .wood-chip { flex: 1; padding: 9px 0; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.15);
@@ -1541,7 +1542,7 @@ footer#contacts {
           </div>
 
           <div>
-            <h3 data-i18n="price_p3_title" style="font-size: 1.25rem; font-weight: 700; color: #fff; margin: 0 0 16px 0; min-height: 28px;">Täispakett «Nädalavahetus»</h3>
+            <h3 data-i18n="price_p3_title" style="font-size: 1.25rem; font-weight: 700; color: #fff; margin: 0 0 16px 0; min-height: 28px;">Terve nädalavahetus</h3>
 
             <div style="display: flex; align-items: baseline; gap: 4px; margin-bottom: 24px;">
               <span id="ui_price_full_weekend" style="font-size: 2.4rem; font-weight: 800; color: #f59e0b; letter-spacing: -0.02em;">180</span>
@@ -2329,7 +2330,7 @@ footer#contacts {
     price_p1_sub: "Rent 24 tunniks",
     price_p2_title: "Nädalavahetus (R–P)",
     price_p2_sub: "Rent 24 tunniks",
-    price_p3_title: "Täispakett «Nädalavahetus»",
+    price_p3_title: "Terve nädalavahetus",
     price_p3_sub: "Reedest pühapäevani",
     price_f1: "Mullisüsteemi ja LED-valgusega tünn",
     price_f2: "Termokate kiireks kütmiseks",
