@@ -289,12 +289,6 @@
   }
 }
 
-@media (min-width: 821px) {
-  .calc-right {
-    padding-top: 32px;
-  }
-}
-
     /* Статус синхронизации в шапке */
     .sync-badge {
       display: none !important;
@@ -1665,13 +1659,11 @@ footer#contacts {
           </div>
 
           <!-- Правая колонка: чек и телефон -->
-          <div class="calc-right" style="display: flex; flex-direction: column; justify-content: flex-start; height: 100%; box-sizing: border-box;">
+          <div style="display: flex; flex-direction: column; justify-content: flex-start; height: 100%; box-sizing: border-box;">
             
          <!-- Чек с ценами -->
+          <div data-i18n="calc_summary_title" style="color: #fff; font-weight: 600; margin-bottom: 8px; font-size: 0.95rem;">Hinnakokkuvõte</div>
           <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 20px;">
-            <div data-i18n="calc_summary_title" style="font-size: 0.85rem; font-weight: 700; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 14px;">
-              Hinnakokkuvõte
-            </div>
             
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 0.95rem;">
               <span data-i18n="calc_sum_rent">Rendi maksumus:</span>
