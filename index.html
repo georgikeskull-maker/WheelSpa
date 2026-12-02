@@ -1243,7 +1243,7 @@ footer#contacts {
       
       <!-- Тонкий бейдж стоимости -->
       <div style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 999px; color: #fbbf24; font-size: 0.85rem; font-weight: 600; margin-bottom: 20px; letter-spacing: 0.02em;">
-        <span>✨</span>
+        <span aria-hidden="true">✨</span>
         <span data-i18n="hero_price_tag">Premium kümblustünn alates 90€ / ööpäev</span>
       </div>
 
@@ -1491,7 +1491,7 @@ footer#contacts {
             <h3 data-i18n="price_p1_title" style="font-size: 1.25rem; font-weight: 700; color: #fff; margin: 0 0 16px 0; min-height: 28px;">Argipäevad (E–N)</h3>
             
             <div style="display: flex; align-items: baseline; gap: 4px; margin-bottom: 24px;">
-              <span id="ui_price_weekday" style="font-size: 2.4rem; font-weight: 800; color: #ffffff; letter-spacing: -0.02em;">90</span>
+              <span id="ui_price_weekday" style="font-size: 2.4rem; font-weight: 800; color: #f59e0b; letter-spacing: -0.02em;">90</span>
               <span style="font-size: 2.4rem; font-weight: 800; color: #ffffff;">€</span>
               <span style="font-size: 1rem; color: #9ca3af; font-weight: 500; margin-left: 4px;" data-i18n="price_per_24h">/ 24h</span>
             </div>
@@ -1515,7 +1515,7 @@ footer#contacts {
             <h3 data-i18n="price_p2_title" style="font-size: 1.25rem; font-weight: 700; color: #fff; margin: 0 0 16px 0; min-height: 28px;">Nädalavahetus (R–P)</h3>
             
             <div style="display: flex; align-items: baseline; gap: 4px; margin-bottom: 24px;">
-              <span id="ui_price_weekend" style="font-size: 2.4rem; font-weight: 800; color: #ffffff; letter-spacing: -0.02em;">130</span>
+              <span id="ui_price_weekend" style="font-size: 2.4rem; font-weight: 800; color: #f59e0b; letter-spacing: -0.02em;">120</span>
               <span style="font-size: 2.4rem; font-weight: 800; color: #ffffff;">€</span>
               <span style="font-size: 1rem; color: #9ca3af; font-weight: 500; margin-left: 4px;" data-i18n="price_per_24h">/ 24h</span>
             </div>
@@ -1544,7 +1544,7 @@ footer#contacts {
             <h3 data-i18n="price_p3_title" style="font-size: 1.25rem; font-weight: 700; color: #fff; margin: 0 0 16px 0; min-height: 28px;">Täispakett «Nädalavahetus»</h3>
 
             <div style="display: flex; align-items: baseline; gap: 4px; margin-bottom: 24px;">
-              <span id="ui_price_full_weekend" style="font-size: 2.4rem; font-weight: 800; color: #ffffff; letter-spacing: -0.02em;">220</span>
+              <span id="ui_price_full_weekend" style="font-size: 2.4rem; font-weight: 800; color: #f59e0b; letter-spacing: -0.02em;">180</span>
               <span style="font-size: 2.4rem; font-weight: 800; color: #ffffff;">€</span>
               <span style="font-size: 1rem; color: #9ca3af; font-weight: 500; margin-left: 4px;" data-i18n="price_per_weekend">/ pakett</span>
             </div>
@@ -1599,9 +1599,21 @@ footer#contacts {
               <label style="display: block; color: #fff; font-weight: 600; margin-bottom: 8px; font-size: 0.95rem;" data-i18n="calc_label_tariff">Vali pakett</label>
               <select id="calcTariff" onchange="calculateTotal();" style="width: 100%; padding: 13px 16px; background: #161d26; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 10px; color: #fff; font-size: 1rem; outline: none; box-sizing: border-box;">
                 <option value="weekday" data-i18n="calc_opt_weekday">Argipäev (E–N) — 90€ / 24h</option>
-                <option value="weekend_day" data-i18n="calc_opt_weekend">Nädalavahetus (R–P) — 130€ / 24h</option>
-                <option value="weekend_full" data-i18n="calc_opt_full">Täispakett «Nädalavahetus» — 220€ (R–P)</option>
+                <option value="weekend_day" data-i18n="calc_opt_weekend">Nädalavahetus (R–P) — 120€ / 24h</option>
+                <option value="weekend_full" data-i18n="calc_opt_full">Täispakett «Nädalavahetus» — 180€ (R–P)</option>
               </select>
+            </div>
+
+            <!-- Доп. сутки: +60€ (будни) / +70€ (выходные), без повторной доставки -->
+            <div style="margin-bottom: 20px;">
+              <label style="display: block; color: #fff; font-weight: 600; margin-bottom: 8px; font-size: 0.95rem;" data-i18n="calc_lbl_extra">Lisapäevad</label>
+              <div style="display: flex; align-items: stretch; gap: 12px;">
+                <button type="button" id="extraMinus" class="wood-step" aria-label="-">&minus;</button>
+                <div class="wood-count"><span id="extraCount">0</span></div>
+                <button type="button" id="extraPlus" class="wood-step" aria-label="+">+</button>
+              </div>
+              <input type="hidden" id="calcExtraDays" value="0">
+              <div id="extraHelp" style="color: #9ca3af; font-size: 0.85rem; margin-top: 8px;"></div>
             </div>
 
             <!-- Локация / Доставка -->
@@ -1654,6 +1666,10 @@ footer#contacts {
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 0.95rem;">
               <span data-i18n="calc_sum_rent">Rendi maksumus:</span>
               <span><strong id="sumRent" style="color: #fff; font-size: 1.1rem;">90€</strong></span>
+            </div>
+            <div id="sumExtraRow" style="display: none; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 0.95rem;">
+              <span><span data-i18n="calc_sum_extra">Lisapäevad:</span> <span id="sumExtraCount" style="color: #9ca3af;"></span></span>
+              <span><strong id="sumExtra" style="color: #fff; font-size: 1.1rem;">0€</strong></span>
             </div>
             
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 0.95rem;">
@@ -2015,8 +2031,10 @@ footer#contacts {
     // Жесткий резервный конфиг (работает мгновенно и если нет сети / не вставлен ID)
     const FALLBACK_CONFIG = {
       price_weekday: 90,
-      price_weekend: 130,
-      price_full_weekend: 220,
+      price_weekend: 120,
+      price_full_weekend: 180,
+      price_extra_weekday: 60,
+      price_extra_weekend: 70,
       price_wood: 10,
       delivery_tallinn: 0,
       delivery_km: 1.2,
@@ -2042,7 +2060,7 @@ footer#contacts {
 
     // Если выбрана пятница, суббота или воскресенье:
   if (dayOfWeek === 5 || dayOfWeek === 6 || dayOfWeek === 0) {
-    tariffSelect.value = 'weekend_full'; // Ставим Täispakett Nädalavahetus (220€)
+    tariffSelect.value = 'weekend_full'; // Ставим Täispakett Nädalavahetus (180€)
   }
 
   // Запускаем пересчет цены в калькуляторе
@@ -2146,7 +2164,7 @@ footer#contacts {
         footer_contacts_title: 'Прямая связь',
         footer_loc_title: 'Локация и время работы',
         footer_loc_desc: '📍 База: Таллинн, Эстония<br>🕘 Прием заказов и доставка: Ежедневно 09:00 – 20:00',
-      hero_price_tag: "✨ Премиум спа-купель от 90€ / сутки",
+      hero_price_tag: "Купель от 90€ / сутки · рассчитайте цену",
     hero_badge_bubble: "Аэромассаж и LED",
     hero_badge_fire: "Горячая вода до 40°C",
     hero_badge_delivery: "Таллин и Харьюмаа",
@@ -2199,12 +2217,15 @@ footer#contacts {
     calc_err_date: 'Выбранная дата недоступна для бронирования. Выберите другую дату.',
     calc_err_date_empty: 'Пожалуйста, выберите дату.',
     calc_err_captcha: 'Подтверждение не прошло. Пожалуйста, попробуйте ещё раз.',
+    calc_lbl_extra: 'Доп. сутки',
+    calc_extra_help: '+{p}€ / сутки',
+    calc_sum_extra: 'Доп. сутки:',
     meta_title: 'WheelSpa — мобильная спа-купель в Таллинне и Харьюмаа',
     meta_desc: 'Аренда горячей спа-купели на прицепе с дровяной печью, подогревом аэромассажа и LED-подсветкой. Доставка по Таллинну и Харьюмаа.',
     footer_rights: 'Все права защищены',
     calc_opt_weekday: "Будний день (Пн–Чт) — 90€ / 24ч",
-    calc_opt_weekend: "Выходной (Пт–Вс) — 130€ / 24ч",
-    calc_opt_full: "Полный уикенд (Пт–Вс) — 220€ (3 дня)",
+    calc_opt_weekend: "Выходной (Пт–Вс) — 120€ / 24ч",
+    calc_opt_full: "Полный уикенд (Пт–Вс) — 180€ (3 дня)",
         calc_label_loc: "Местоположение / Доставка",
     calc_opt_tallinn: "Таллинн (Бесплатная доставка)",
     calc_opt_harju: "Харьюмаа (за пределами Таллинна)",
@@ -2299,7 +2320,7 @@ footer#contacts {
         footer_contacts_title: 'Kiire ühendus',
         footer_loc_title: 'Asukoht ja tööaeg',
         footer_loc_desc: '📍 Asukoht: Tallinn, Eesti<br>🕘 Tellimused ja transport: Iga päev 09:00 – 20:00',
-      hero_price_tag: "✨ Premium kümblustünn alates 90€ / ööpäev",
+      hero_price_tag: "Kümblustünn alates 90€ / ööpäev · arvuta hind",
     hero_badge_bubble: "Mullisüsteem & LED",
     hero_badge_fire: "Kuum vesi kuni 40°C",
     hero_badge_delivery: "Tallinn ja Harjumaa",
@@ -2352,12 +2373,15 @@ footer#contacts {
     calc_err_date: 'Valitud kuupäev ei ole broneeringuks saadaval. Valige teine kuupäev.',
     calc_err_date_empty: 'Palun valige kuupäev.',
     calc_err_captcha: 'Kinnitus ei õnnestunud. Palun proovige uuesti.',
+    calc_lbl_extra: 'Lisapäevad',
+    calc_extra_help: '+{p}€ / ööpäev',
+    calc_sum_extra: 'Lisapäevad:',
     meta_title: 'WheelSpa — mobiilne kümblustünn Tallinnas ja Harjumaal',
     meta_desc: 'Mobiilse kümblustünni rent Tallinnas ja Harjumaal: kuumutatud puitkümblustünn, õhumassaaž ja kohaletoomine.',
     footer_rights: 'Kõik õigused kaitstud',
     calc_opt_weekday: "Äripäev (E–N) — 90€ / 24h",
-    calc_opt_weekend: "Nädalavahetus (R–P) — 130€ / 24h",
-    calc_opt_full: "Täispakett Nädalavahetus — 220€ (R–P)",
+    calc_opt_weekend: "Nädalavahetus (R–P) — 120€ / 24h",
+    calc_opt_full: "Täispakett Nädalavahetus — 180€ (R–P)",
         calc_label_loc: "Asukoht / Tarne",
     calc_opt_tallinn: "Tallinn (Tasuta kohaletoomine)",
     calc_opt_harju: "Harjumaa (väljaspool Tallinnat)",
@@ -2452,7 +2476,7 @@ footer#contacts {
         footer_contacts_title: 'Direct Contact',
         footer_loc_title: 'Location & Hours',
         footer_loc_desc: '📍 Base: Tallinn, Estonia<br>🕘 Bookings & delivery: Daily 09:00 – 20:00',
-        hero_price_tag: "✨ Premium mobile hot tub from 90€ / day",
+        hero_price_tag: "Hot tub from 90€ / day · get your price",
     hero_badge_bubble: "Bubble system & LED",
     hero_badge_fire: "Hot water up to 40°C",
     hero_badge_delivery: "Tallinn & Harjumaa",
@@ -2506,12 +2530,15 @@ footer#contacts {
     calc_err_date: 'The selected date is not available for booking. Please choose another date.',
     calc_err_date_empty: 'Please choose a date.',
     calc_err_captcha: 'Verification failed. Please try again.',
+    calc_lbl_extra: 'Extra days',
+    calc_extra_help: '+{p}€ / day',
+    calc_sum_extra: 'Extra days:',
     meta_title: 'WheelSpa — mobile hot tub rental in Tallinn and Harju County',
     meta_desc: 'Hot tub on a trailer with a wood-fired stove, air massage and LED lighting. Delivery across Tallinn and Harju County.',
     footer_rights: 'All rights reserved',
     calc_opt_weekday: "Weekday (Mon–Thu) — 90€ / 24h",
-    calc_opt_weekend: "Weekend (Fri–Sun) — 130€ / 24h",
-    calc_opt_full: "Full Weekend (Fri–Sun) — 220€ (3 days)",
+    calc_opt_weekend: "Weekend (Fri–Sun) — 120€ / 24h",
+    calc_opt_full: "Full Weekend (Fri–Sun) — 180€ (3 days)",
     calc_label_loc: "Location / Delivery",
     calc_opt_tallinn: "Tallinn (Free delivery)",
     calc_opt_harju: "Harjumaa (outside Tallinn)",
@@ -2668,6 +2695,20 @@ footer#contacts {
 }
 
     const WOOD_MAX = 20;
+    const EXTRA_DAYS_MAX = 7;
+    function setExtraDays(n) {
+      const input = document.getElementById('calcExtraDays');
+      if (!input) return;
+      const v = Math.max(0, Math.min(EXTRA_DAYS_MAX, Math.round(Number(n) || 0)));
+      input.value = String(v);
+      const count = document.getElementById('extraCount');
+      if (count) count.textContent = String(v);
+      const minus = document.getElementById('extraMinus');
+      const plus = document.getElementById('extraPlus');
+      if (minus) minus.disabled = v <= 0;
+      if (plus) plus.disabled = v >= EXTRA_DAYS_MAX;
+      if (typeof calculateTotal === 'function') calculateTotal();
+    }
     function setWoodBags(n) {
       const input = document.getElementById('calcWood');
       if (!input) return;
@@ -2726,11 +2767,23 @@ footer#contacts {
     deliveryCost = appConfig.delivery_tallinn;
   }
 
+  const extraInput = document.getElementById('calcExtraDays');
+  const extraDays = extraInput ? Math.max(0, Math.min(EXTRA_DAYS_MAX, parseInt(extraInput.value, 10) || 0)) : 0;
+  const extraRate = tariff === 'weekday'
+    ? ((appConfig && appConfig.price_extra_weekday) || 60)
+    : ((appConfig && appConfig.price_extra_weekend) || 70);
+  const extraCost = extraDays * extraRate;
+  const extraHelp = document.getElementById('extraHelp');
+  if (extraHelp) {
+    const tpl = (i18n[currentLang] && i18n[currentLang].calc_extra_help) || '+{p}€ / ööpäev';
+    extraHelp.textContent = tpl.replace('{p}', String(extraRate));
+  }
+
   const woodInput = document.getElementById('calcWood');
   const woodBags = woodInput ? (parseInt(woodInput.value, 10) || 0) : 0;
   const woodCost = woodBags * appConfig.price_wood;
 
-  const total = rentCost + deliveryCost + woodCost;
+  const total = rentCost + deliveryCost + woodCost + extraCost;
 
   const uiRent = document.getElementById('sumRent');
   if (uiRent) uiRent.textContent = rentCost;
@@ -2741,10 +2794,17 @@ footer#contacts {
   const uiWood = document.getElementById('sumWood');
   if (uiWood) uiWood.textContent = woodCost;
 
+  const uiExtra = document.getElementById('sumExtra');
+  if (uiExtra) uiExtra.textContent = extraCost + '€';
+  const uiExtraCount = document.getElementById('sumExtraCount');
+  if (uiExtraCount) uiExtraCount.textContent = '(' + extraDays + ' × ' + extraRate + '€)';
+  const uiExtraRow = document.getElementById('sumExtraRow');
+  if (uiExtraRow) uiExtraRow.style.display = extraDays > 0 ? 'flex' : 'none';
+
   const uiTotal = document.getElementById('sumTotal');
   if (uiTotal) uiTotal.textContent = total;
 
-  return { tariff, days, rentCost, loc, km, deliveryCost, woodBags, woodCost, total };
+  return { tariff, days, rentCost, loc, km, deliveryCost, woodBags, woodCost, extraDays, extraCost, total };
 }
 
     function sendOrder(platform) {
@@ -2899,6 +2959,7 @@ footer#contacts {
       location: locVal,
       wood: woodVal,
       total: totalVal,
+      extra_days: (document.getElementById("calcExtraDays") ? document.getElementById("calcExtraDays").value : "0"),
       website: trap ? trap.value : "",   // honeypot: у людей пусто, сервер молча отбрасывает заполненные
       "cf-turnstile-response": turnstileToken || ""
     };
@@ -3005,6 +3066,11 @@ document.addEventListener('DOMContentLoaded', () => {
   if (plusBtn) plusBtn.addEventListener('click', () => setWoodBags((parseInt(document.getElementById('calcWood').value, 10) || 0) + 1));
   document.querySelectorAll('.wood-chip').forEach(b => b.addEventListener('click', () => setWoodBags(Number(b.getAttribute('data-wood')))));
   setWoodBags(0);
+  const extraMinus = document.getElementById('extraMinus');
+  const extraPlus = document.getElementById('extraPlus');
+  if (extraMinus) extraMinus.addEventListener('click', () => setExtraDays((parseInt(document.getElementById('calcExtraDays').value, 10) || 0) - 1));
+  if (extraPlus) extraPlus.addEventListener('click', () => setExtraDays((parseInt(document.getElementById('calcExtraDays').value, 10) || 0) + 1));
+  setExtraDays(0);
   const busyDates = getAllBusyDates();
 
   bookingPicker = flatpickr('#calcDate', {
