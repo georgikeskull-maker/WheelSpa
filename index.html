@@ -52,6 +52,8 @@
     .wood-step:disabled { opacity: 0.35; cursor: not-allowed; }
     .wood-count { flex: 1; display: flex; align-items: baseline; justify-content: center; gap: 8px; min-height: 56px;
       border-radius: 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15); }
+    /* Заголовок и подзаголовок hero: ровные строки без одиночных слов на последней строке */
+    #hero h1, #hero .hero-subtitle { text-wrap: balance; }
     .wood-count > span:first-child { font-size: 2rem; font-weight: 800; color: #fff; line-height: 1; font-variant-numeric: tabular-nums; }
     #calculator strong, #pricing [id^="ui_price"] { font-variant-numeric: tabular-nums; }
     .wood-count-unit { color: #9ca3af; font-size: 0.95rem; }
@@ -1246,16 +1248,17 @@ footer#contacts {
       <div style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 999px; color: #fbbf24; font-size: 0.85rem; font-weight: 600; margin-bottom: 20px; letter-spacing: 0.02em;">
         <span aria-hidden="true">✨</span>
         <span data-i18n="hero_price_tag">Premium kümblustünn alates 90€ / ööpäev</span>
+        <span aria-hidden="true">✨</span>
       </div>
 
       <!-- Выверенный заголовок -->
       <h1 data-i18n="hero_title" style="font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 800; line-height: 1.25; color: #ffffff; margin: 0 auto 16px; max-width: 740px; letter-spacing: -0.02em;">
-        Kuum mullisüsteemiga kümblustünn otse Sinu koju või loodusesse
+        Kuum mullisüsteemiga kümblustünn otse koju või loodusesse
       </h1>
       
       <!-- Подзаголовок -->
       <p class="hero-subtitle" data-i18n="hero_subtitle" style="font-size: 1.05rem; line-height: 1.6; color: #e2e8f0; max-width: 600px; margin: 0 auto 28px;">
-        Muretu puhkus: toome kohale, paigaldame loodi ja juhendame. Sinu ülesandeks jääb vaid ahi küdema panna ja nautida.
+        Muretu puhkus: toome kohale, paigaldame ja juhendame. Sinu ülesandeks on vaid ahi küdema panna ja nautida.
       </p>
 
       <!-- Бейджи характеристик -->
@@ -1656,7 +1659,7 @@ footer#contacts {
           </div>
 
           <!-- Правая колонка: чек и телефон -->
-          <div style="display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding-top: 0; box-sizing: border-box;">
+          <div style="display: flex; flex-direction: column; justify-content: flex-start; height: 100%; padding-top: 0; box-sizing: border-box;">
             
          <!-- Чек с ценами -->
           <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 20px;">
@@ -2084,8 +2087,8 @@ footer#contacts {
         nav_contacts: 'Контакты',
         header_book: 'Бронь',
         hero_badge: '📍 Таллинн и весь Харьюмаа',
-        hero_title: 'Спа-купель с аэромассажем — прямо к дому или на природу',
-        hero_subtitle: 'Премиальный отдых без суеты: привезем, установим по уровню и расскажем все нюансы. Вам остается только затопить печь и наслаждаться теплом.',
+        hero_title: 'Спа-купель с аэромассажем прямо к дому или на природу',
+        hero_subtitle: 'Премиальный отдых без хлопот: привезём, установим ровно и всё подскажем. Вам остаётся растопить печь и наслаждаться теплом.',
         hero_b1: 'Быстрый нагрев на дровах (1,5–2,5 ч)',
         hero_b2: 'Мощный аэромассаж с подогревом воздуха',
         hero_b3: 'Атмосферная LED-подсветка воды',
@@ -2241,8 +2244,8 @@ footer#contacts {
         nav_contacts: 'Kontakt',
         header_book: 'Broneeri',
         hero_badge: '📍 Tallinn ja kogu Harjumaa',
-        hero_title: 'Kuum mullisüsteemiga kümblustünn otse Sinu koju või loodusesse',
-        hero_subtitle: 'Muretu puhkus: toome kohale, paigaldame loodi ja juhendame. Sinu ülesandeks jääb vaid ahi küdema panna ja nautida.',
+        hero_title: 'Kuum mullisüsteemiga kümblustünn otse koju või loodusesse',
+        hero_subtitle: 'Muretu puhkus: toome kohale, paigaldame ja juhendame. Sinu ülesandeks on vaid ahi küdema panna ja nautida.',
         hero_b1: 'Kiire puuküttega soojendus (1.5–2.5 h)',
         hero_b2: 'Võimas õhumassaaž eelsoojendatud õhuga',
         hero_b3: 'Hubane LED-valgustus vees',
@@ -2398,7 +2401,7 @@ footer#contacts {
         nav_contacts: 'Contacts',
         header_book: 'Book Now',
         hero_badge: '📍 Tallinn & Harju County',
-        hero_title: 'Hot Spa Tub with Air Massage Delivered to Your Home or Nature',
+        hero_title: 'Hot tub with air massage, delivered to your home or into nature',
         hero_subtitle: 'Premium relaxation without hassle: we deliver, level the trailer, and explain everything. Just light the stove and enjoy.',
         hero_b1: 'Fast wood-fired heating (1.5–2.5 hrs)',
         hero_b2: 'Powerful preheated air massage system',
