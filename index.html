@@ -2026,6 +2026,20 @@ footer#contacts {
         console.warn('Занятые даты с сервера недоступны, используется локальный список:', err);
       }
     }
+    // Время открытия страницы: слишком быстрая отправка формы — признак бота (сервер отсекает < 3 с)
+    const FORM_OPENED_AT = Date.now();
+    // Пауза между отправками из одного браузера (мс)
+    const BOOKING_PAUSE_MS = 30000;
+    let lastBookingAttemptAt = 0;
+    // Проверка телефона на клиенте (совпадает с сервером): допустимые коды стран и локальные номера EE
+    function bookingPhoneError(raw) {
+      const s = String(raw || '').trim();
+      if (!/^[+0-9 ()\-]{6,20}$/.test(s)) return 'format';
+      const n = s.replace(/[\s()\-]/g, '');
+      if (/(\d)\1{5}/.test(n)) return 'repeat';                       // 111111, 00000000 и т.п.
+      if (n.charAt(0) === '+') return /^\+(372|358|371|370)\d{6,10}$/.test(n) ? null : 'country';
+      return /^\d{7,8}$/.test(n) ? null : 'local';
+    }
     // Идентификатор заявки для защиты от дублей в Supabase: один на набор данных, сбрасывается после успеха
     let bookingRequest = { id: null, fp: null };
     const makeRequestId = () => (window.crypto && crypto.randomUUID)
@@ -2060,7 +2074,7 @@ footer#contacts {
       phone_display: '+372 586 7 2888',
       phone_wa: '37258672888',
       telegram_user: 'wheelspa_ee',
-      busy_dates: ['2026-12-24', '2026-12-25', '2026-12-26', '2026-12-31', '2027-01-01']
+      busy_dates: []   // без зашитых дат: занятость только из Google Calendar (doGet) и из листа Sheets, если там заполнено
     };
 
     // Активное состояние приложения
@@ -2234,6 +2248,8 @@ footer#contacts {
     calc_send_fail: 'Ошибка отправки. Пожалуйста, позвоните нам!',
     calc_err_rate: 'Слишком много заявок за короткое время. Попробуйте позже или позвоните нам.',
     calc_err_busy: 'Сервер сейчас занят. Попробуйте через минуту.',
+    calc_err_pause: 'Подождите немного перед следующей заявкой.',
+    calc_err_duplicate: 'По этому номеру уже есть заявка. Позвоните нам.',
     calc_err_date: 'Выбранная дата недоступна для бронирования. Выберите другую дату.',
     calc_err_date_empty: 'Пожалуйста, выберите дату.',
     calc_err_captcha: 'Подтверждение не прошло. Пожалуйста, попробуйте ещё раз.',
@@ -2391,6 +2407,8 @@ footer#contacts {
     calc_send_fail: 'Viga saatmisel. Palun helistage meile!',
     calc_err_rate: 'Liiga palju päringuid lühikese aja jooksul. Proovige hiljem või helistage meile.',
     calc_err_busy: 'Server on hetkel hõivatud. Proovige mõne minuti pärast.',
+    calc_err_pause: 'Palun oodake veidi enne uut päringut.',
+    calc_err_duplicate: 'Sellel numbril on juba päring. Helistage meile.',
     calc_err_date: 'Valitud kuupäev ei ole broneeringuks saadaval. Valige teine kuupäev.',
     calc_err_date_empty: 'Palun valige kuupäev.',
     calc_err_captcha: 'Kinnitus ei õnnestunud. Palun proovige uuesti.',
@@ -2549,6 +2567,8 @@ footer#contacts {
     calc_send_fail: 'Sending failed. Please call us!',
     calc_err_rate: 'Too many requests in a short time. Please try again later or call us.',
     calc_err_busy: 'The server is busy right now. Please try again in a minute.',
+    calc_err_pause: 'Please wait a moment before sending another request.',
+    calc_err_duplicate: 'A request from this number already exists. Please call us.',
     calc_err_date: 'The selected date is not available for booking. Please choose another date.',
     calc_err_date_empty: 'Please choose a date.',
     calc_err_captcha: 'Verification failed. Please try again.',
@@ -2926,10 +2946,14 @@ footer#contacts {
 
     // Базовая валидация: телефон — только цифры и + ( ) - пробел, 7–15 цифр; имя — до 60 символов без < >
     const phone = (phoneInput ? phoneInput.value : "").trim().replace(/\s+/g, " ");
-    const digits = phone.replace(/\D/g, "");
-    if (!/^[+0-9 ()\-]{6,20}$/.test(phone) || digits.length < 7 || digits.length > 15) {
+    if (bookingPhoneError(phone)) {
       showStatus(tr("calc_phone_err", "Palun sisestage korrektne telefoninumber!"), false);
       if (phoneInput) phoneInput.focus();
+      return;
+    }
+    // пауза между отправками из одного браузера
+    if (Date.now() - lastBookingAttemptAt < BOOKING_PAUSE_MS) {
+      showStatus(tr("calc_err_pause", "Palun oodake veidi enne uut päringut."), false);
       return;
     }
     // Согласие на обработку персональных данных обязательно (чекбокс в форме брони)
@@ -2983,6 +3007,7 @@ footer#contacts {
       total: totalVal,
       extra_days: (document.getElementById("calcExtraDays") ? document.getElementById("calcExtraDays").value : "0"),
       website: trap ? trap.value : "",   // honeypot: у людей пусто, сервер молча отбрасывает заполненные
+      form_ts: Date.now() - FORM_OPENED_AT,   // мс от открытия страницы до отправки
       "cf-turnstile-response": turnstileToken || ""
     };
 
@@ -3004,6 +3029,7 @@ footer#contacts {
     }
     payload.request_id = bookingRequest.id;
 
+    lastBookingAttemptAt = Date.now();
     // Ответ Apps Script читаем: endpoint отдаёт Access-Control-Allow-Origin: *
     let status = null;
     let netError = false;
@@ -3041,6 +3067,7 @@ footer#contacts {
       captcha_failed: tr("calc_err_captcha", "Kinnitus ei õnnestunud. Palun proovige uuesti."),
       date_busy: tr("date_busy_msg", "See kuupäev on juba broneeritud. Palun vali teine päev.")
     };
+    messages.duplicate = tr("calc_err_duplicate", "Sellel numbril on juba päring. Helistage meile.");
     if (status === "date_busy") {
       if (dateVal && !bookedFromServer.includes(dateVal)) bookedFromServer.push(dateVal);
       refreshBusyDates();
