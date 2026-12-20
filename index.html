@@ -3171,6 +3171,7 @@ document.addEventListener('DOMContentLoaded', () => {
   bookingPicker = flatpickr('#calcDate', {
     locale: 'et',
     dateFormat: 'Y-m-d',
+    disableMobile: true,   // на телефоне тоже кастомный календарь: занятые даты видны и заблокированы (иначе нативный input type=date)
     minDate: 'today',
     disable: busyDates,
     onDayCreate: function(dObj, dStr, fp, dayElem) {
